@@ -1,8 +1,17 @@
-# The whole kit. Six direct dependencies.
+# Runtime dependencies for the FastAPI service, memory layer, and local media helpers.
 pydantic>=2.7          # typed contracts at every boundary
 httpx>=0.27            # model calls
 sqlite-vec>=0.1.9      # vector search inside the run database
 fastembed>=0.4         # local embeddings - no API key, no rate limit
+faiss-cpu>=1.8         # syllabus vector index
+sentence-transformers>=3.0 # syllabus embeddings
+sqlalchemy>=2.0        # learner and session persistence
+openai>=1.0            # LLM provider client
+python-dotenv>=1.0     # environment loading
+langgraph>=0.2         # adaptive workflow orchestration
+langgraph-checkpoint-sqlite>=2.0 # workflow persistence
+pymupdf>=1.24          # uploaded PDF and cheatsheet processing
+requests>=2.31         # email and external service helpers
 fastapi>=0.115         # the expert callback form
 uvicorn>=0.30          # serves it
 # dev
