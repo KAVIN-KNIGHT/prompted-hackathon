@@ -58,14 +58,14 @@ export default function Auth({ onAuthenticated }) {
       <section className="auth-brand-panel">
         <div className="auth-brand"><span><GraduationCap size={24} /></span><div><strong>Nexora</strong><small>Adaptive learning workspace</small></div></div>
         <div className="auth-promise">
-          <span className="auth-eyebrow"><BookOpen size={14} /> Private learning profile</span>
-          <h1>Your learning journey,<br /><em>separated and remembered.</em></h1>
-          <p>Every account gets its own local database for chats, uploaded material, revision sessions, tests, schedules, and progress.</p>
+          <span className="auth-eyebrow">NEXORA / STUDENT WORKSPACE</span>
+          <h1>Make room for<br />better learning.</h1>
+          <p>A focused place to study your material, practise what matters, and keep track of your progress.</p>
         </div>
         <div className="auth-feature-grid">
-          <div><strong>Isolated</strong><span>Dedicated local data store</span></div>
-          <div><strong>Persistent</strong><span>Continue exactly where you left</span></div>
-          <div><strong>Private</strong><span>Passwords are salted and hashed</span></div>
+          <div><strong>01 / Learn</strong><span>Work through your material</span></div>
+          <div><strong>02 / Practise</strong><span>Build understanding</span></div>
+          <div><strong>03 / Review</strong><span>See your progress</span></div>
         </div>
       </section>
 
