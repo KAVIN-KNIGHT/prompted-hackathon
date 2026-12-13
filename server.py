@@ -5,6 +5,7 @@ import datetime
 import logging
 import json
 import time
+import fitz
 from typing import Dict, Any, List, Optional
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -250,6 +251,18 @@ class LearnChatRequest(BaseModel):
     session_id: Optional[str] = None
     response_mode: str = "text"
     preferences: Optional[LearnPreferences] = None
+
+
+class PlainExplanationRequest(BaseModel):
+    text: str
+
+
+class ReadingPreferencesRequest(BaseModel):
+    speed: float = 1
+    lineSpacing: float = 1.7
+    letterSpacing: float = 0
+    width: int = 72
+    background: str = "default"
 
 
 class CreateNoteRequest(BaseModel):
@@ -708,6 +721,64 @@ def download_session_attachment(attachment_id: str):
         filename=attachment["display_name"],
     )
 
+
+@app.get("/api/learn/attachments/{attachment_id}/text")
+def read_session_attachment(attachment_id: str):
+    current_account_id()
+    attachment = chat_memory.get_attachment(attachment_id)
+    if not attachment or not os.path.isfile(attachment["file_path"]):
+        raise HTTPException(status_code=404, detail="Attachment not found.")
+    path = attachment["file_path"]
+    if path.lower().endswith(".pdf"):
+        with fitz.open(path) as document:
+            text = "\n\n".join(page.get_text() for page in document)
+    else:
+        with open(path, "r", encoding="utf-8", errors="replace") as source:
+            text = source.read()
+    if not text.strip():
+        raise HTTPException(status_code=422, detail="No selectable text was found in this document.")
+    return {"text": text[:200000]}
+
+
+@app.post("/api/reading/explain")
+def explain_reading(req: PlainExplanationRequest):
+    current_account_id()
+    passage = req.text.strip()
+    if not passage or len(passage) > 12000:
+        raise HTTPException(status_code=400, detail="Select a passage under 12,000 characters.")
+    prompt = (
+        "Explain this educational passage in plain language as short numbered steps. "
+        "Preserve its factual meaning, qualifications, numbers, and uncertainty. "
+        "Do not add facts or answer a question that the passage does not answer. "
+        "If it is a test question, clarify the wording without revealing the correct answer.\n\n"
+        f"Passage:\n{passage}"
+    )
+    try:
+        response = llm.invoke(prompt)
+        return {"explanation": response.content if hasattr(response, "content") else str(response)}
+    except Exception as exc:
+        logger.warning("Reading explanation failed: %s", exc)
+        raise HTTPException(status_code=503, detail="Explanation is temporarily unavailable.")
+
+
+@app.get("/api/reading/preferences")
+def get_reading_preferences():
+    account = current_account.get()
+    if not account:
+        raise HTTPException(status_code=401, detail="Authentication required.")
+    return account.get("profile", {}).get("reading", {})
+
+
+@app.put("/api/reading/preferences")
+def save_reading_preferences(req: ReadingPreferencesRequest):
+    if not (0.5 <= req.speed <= 2 and 1.3 <= req.lineSpacing <= 2.4 and 0 <= req.letterSpacing <= 3 and 40 <= req.width <= 90 and req.background in {"default", "cream", "blue", "sage"}):
+        raise HTTPException(status_code=400, detail="Invalid reading preferences.")
+    account = current_account.get()
+    if not account:
+        raise HTTPException(status_code=401, detail="Authentication required.")
+    updated = auth_store.update_profile(account["id"], {"reading": req.model_dump()})
+    return updated["profile"]["reading"]
+
 @app.get("/api/learn/media/{filename}")
 def get_generated_lesson_media(filename: str):
     safe_name = os.path.basename(filename)
@@ -750,6 +821,25 @@ async def upload_document(file: UploadFile = File(...)):
     except Exception as e:
         logger.error(f"Error ingesting file {file.filename}: {e}")
         raise HTTPException(status_code=500, detail=f"Ingestion failed: {str(e)}")
+
+
+@app.get("/api/documents/{document_name}/text")
+def read_uploaded_document(document_name: str):
+    current_account_id()
+    if document_name != os.path.basename(document_name) or not document_name.lower().endswith((".pdf", ".txt")):
+        raise HTTPException(status_code=400, detail="Invalid document name.")
+    path = os.path.join(current_services().upload_dir, document_name)
+    if not os.path.isfile(path):
+        raise HTTPException(status_code=404, detail="Document not found.")
+    if path.lower().endswith(".pdf"):
+        with fitz.open(path) as document:
+            text = "\n\n".join(page.get_text() for page in document)
+    else:
+        with open(path, "r", encoding="utf-8", errors="replace") as source:
+            text = source.read()
+    if not text.strip():
+        raise HTTPException(status_code=422, detail="No selectable text was found in this document.")
+    return {"text": text[:200000]}
 
 @app.post("/api/learn/chat")
 async def learn_chat(req: LearnChatRequest):

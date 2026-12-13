@@ -6,6 +6,7 @@ import {
 import FlashcardDeck from '../components/FlashcardDeck';
 import Visualizer from '../components/Visualizer';
 import LanguageSelector, { loadOutputLanguage, saveOutputLanguage } from '../components/LanguageSelector';
+import { ReadButton, UploadedReadButton, VoiceInput, VoiceChoiceInput } from '../components/ReadingAssistant';
 
 const formatDate = (value) => {
   if (!value) return '';
@@ -692,7 +693,7 @@ export default function Learn({ studentId, onRefreshProfile }) {
 
             {activeSession.attachments.length > 0 && (
               <div className="attachment-bar"><span className="attachment-bar__label">Sources</span>{activeSession.attachments.map((attachment) => (
-                <a className="attachment-chip" key={attachment.id} href={attachment.download_url} target="_blank" rel="noreferrer"><FileText size={15} /><span><strong>{attachment.display_name}</strong><small>{fileSize(attachment.size)}</small></span></a>
+                <React.Fragment key={attachment.id}><a className="attachment-chip" href={attachment.download_url} target="_blank" rel="noreferrer"><FileText size={15} /><span><strong>{attachment.display_name}</strong><small>{fileSize(attachment.size)}</small></span></a><UploadedReadButton attachment={attachment} /></React.Fragment>
               ))}</div>
             )}
 
@@ -720,6 +721,7 @@ export default function Learn({ studentId, onRefreshProfile }) {
                         <FormattedText content={message.text} />
                       </div>
                     )}
+                    {message.text && <ReadButton text={message.text} title={message.sender === 'tutor' ? 'Lesson answer' : 'Your question'} />}
                     <time>{formatDate(message.created_at)}</time>
                   </div>
                 </div>
@@ -745,6 +747,7 @@ export default function Learn({ studentId, onRefreshProfile }) {
                 <input ref={fileInputRef} type="file" accept=".pdf,.txt" onChange={uploadFile} hidden />
                 <button type="button" className="composer-tool" onClick={() => fileInputRef.current?.click()} disabled={uploading} aria-label="Attach PDF or text file">{uploading ? <Loader2 className="spin" size={19} /> : <Paperclip size={19} />}</button>
                 <textarea rows="1" value={inputMsg} onChange={(event) => setInputMsg(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder={`Message your ${activeSession.title} tutor…`} />
+                <VoiceInput onAccept={(text) => setInputMsg(text)} />
                 <button className="composer-send" type="submit" disabled={!inputMsg.trim() || sending} aria-label="Send message"><Send size={18} /></button>
               </form>
               <p>Choose a response format, then ask your question. Enter to send · Shift + Enter for a new line.</p>
@@ -755,7 +758,7 @@ export default function Learn({ studentId, onRefreshProfile }) {
                 <div className="quiz-dialog">
                   <div className="quiz-dialog__header"><div><span>Knowledge check</span><h3>{activeSession.title}</h3></div><button className="icon-button" onClick={() => setCheckQuiz(null)}><X size={18} /></button></div>
                   {checkQuiz.map((question, index) => (
-                    <div className="quiz-question" key={question.id}><strong>{index + 1}. {question.question}</strong>{question.options.map((option) => <label key={option}><input type="radio" name={question.id} checked={userAnswers[question.id] === option} onChange={() => setUserAnswers((previous) => ({ ...previous, [question.id]: option }))} /><span>{option}</span></label>)}</div>
+                    <div className="quiz-question" key={question.id}><strong>{index + 1}. {question.question}</strong><ReadButton text={`${question.question}\n\n${question.options.join('\n')}`} title={`Knowledge check question ${index + 1}`} /><VoiceChoiceInput options={question.options} onChoose={(option) => setUserAnswers((previous) => ({ ...previous, [question.id]: option }))} />{question.options.map((option) => <label key={option}><input type="radio" name={question.id} checked={userAnswers[question.id] === option} onChange={() => setUserAnswers((previous) => ({ ...previous, [question.id]: option }))} /><span>{option}</span></label>)}</div>
                   ))}
                   {quizResult ? <div className={`quiz-result ${quizResult.passed ? 'is-passed' : ''}`}><CheckCircle2 size={18} /><span><strong>{quizResult.score}/{checkQuiz.length} correct</strong>{quizResult.passed ? 'Excellent—this lesson is looking strong.' : 'Keep going. Ask the tutor to revisit the questions you missed.'}</span></div> : <button className="btn-primary" onClick={submitQuiz}>Submit answers</button>}
                 </div>

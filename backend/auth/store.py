@@ -188,10 +188,14 @@ class AuthStore:
                 connection.execute("DELETE FROM auth_sessions WHERE token_hash = ?", (self._token_hash(token),))
 
     def update_profile(self, account_id: str, profile: Dict[str, Any]) -> Dict[str, Any]:
-        safe_profile = self._sanitize_profile(profile)
-        if not safe_profile["name"]:
-            raise ValueError("Full name is required.")
         with self._connect() as connection:
+            existing = connection.execute("SELECT profile_json FROM accounts WHERE id = ?", (account_id,)).fetchone()
+            if not existing:
+                raise ValueError("Account not found.")
+            previous = json.loads(existing["profile_json"] or "{}")
+            safe_profile = self._sanitize_profile({**previous, **profile})
+            if not safe_profile["name"]:
+                raise ValueError("Full name is required.")
             connection.execute(
                 "UPDATE accounts SET profile_json = ?, updated_at = ? WHERE id = ?",
                 (json.dumps(safe_profile), self._now().isoformat(), account_id),
@@ -325,4 +329,5 @@ class AuthStore:
             "theme": theme,
             "pomodoro": profile.get("pomodoro") if isinstance(profile.get("pomodoro"), dict) else {"enabled": True, "studyTime": 25, "breakTime": 5},
             "hydration": profile.get("hydration") if isinstance(profile.get("hydration"), dict) else {"enabled": True, "interval": 45},
+            "reading": profile.get("reading") if isinstance(profile.get("reading"), dict) else {},
         }

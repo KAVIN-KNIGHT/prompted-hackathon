@@ -12,6 +12,7 @@ import ProfileModal from './components/ProfileModal';
 import MascotAlert from './components/MascotAlert';
 import StudentNotificationCenter from './components/StudentNotificationCenter';
 import StudyTools from './components/StudyTools';
+import { ReadingProvider } from './components/ReadingAssistant';
 
 export default function App() {
   const [currentMode, setMode] = useState('home');
@@ -195,7 +196,7 @@ export default function App() {
   if (!account) return <Auth onAuthenticated={setAccount} />;
   if (isAdmin) return <Admin account={account} onLogout={handleLogout} />;
 
-  return (
+  return <ReadingProvider studentId={studentId}>
     <div className="app-shell">
       <Navbar
         currentMode={currentMode}
@@ -221,5 +222,5 @@ export default function App() {
       <StudentNotificationCenter notifications={notifications} onRead={markNotificationRead} onNavigate={setMode} />
       <StudyTools isOpen={studyToolsOpen} onClose={() => setStudyToolsOpen(false)} studentId={studentId} currentMode={currentMode} />
     </div>
-  );
+  </ReadingProvider>;
 }

@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import FlashcardDeck from '../components/FlashcardDeck';
 import FormattedText from '../components/FormattedText';
+import { ReadButton, UploadedReadButton, VoiceChoiceInput } from '../components/ReadingAssistant';
 import ScheduleModal from '../components/ScheduleModal';
 import LanguageSelector, { loadOutputLanguage, saveOutputLanguage } from '../components/LanguageSelector';
 
@@ -887,6 +888,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                       <CheckCircle2 size={16} /> Ready: {uploadedFile}
                     </div>
                   )}
+                  {uploadedFile && <UploadedReadButton documentName={uploadedFile} />}
                 </div>
 
                 {availableDocs.length > 0 && (
@@ -1119,6 +1121,8 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                 <h3 style={{ fontSize: '1.15rem', color: 'var(--text-main)', lineHeight: 1.5, marginBottom: '22px' }}>
                   {q.question}
                 </h3>
+                <ReadButton text={`${q.question}\n\n${q.options.join('\n')}`} title={`Test question ${currentQIndex + 1}`} />
+                <VoiceChoiceInput options={q.options} onChoose={(option) => setAnswers((prev) => ({ ...prev, [qId]: option }))} />
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {q.options.map((opt, optIdx) => {
@@ -1481,6 +1485,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                   <p style={{ fontSize: '0.94rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '10px' }}>
                     {r.question}
                   </p>
+                  <ReadButton text={`${r.question}\n\nYour answer: ${r.user_answer || 'No answer provided'}\nCorrect answer: ${r.correct_answer}\n\n${r.explanation || ''}`} title="Question and answer review" />
 
                   <div style={{ fontSize: '0.86rem', display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '10px' }}>
                     <div>

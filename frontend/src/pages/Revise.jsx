@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import FlashcardDeck from '../components/FlashcardDeck';
 import FormattedText from '../components/FormattedText';
+import { ReadButton, VoiceChoiceInput } from '../components/ReadingAssistant';
 import ScheduleModal from '../components/ScheduleModal';
 import LanguageSelector, { loadOutputLanguage, saveOutputLanguage } from '../components/LanguageSelector';
 
@@ -687,6 +688,7 @@ export default function Revise({ studentId, studentProfile, onRefreshProfile }) 
                 </h3>
                 <div style={{ background: 'var(--surface-raised)', padding: '22px', borderRadius: '12px', borderLeft: '4px solid #818cf8' }}>
                   <FormattedText content={revisionData.revision_lesson} />
+                  <ReadButton text={revisionData.revision_lesson} title="Revision lesson" />
                 </div>
               </div>
 
@@ -737,6 +739,8 @@ export default function Revise({ studentId, studentProfile, onRefreshProfile }) 
                         <p style={{ fontWeight: 600, marginBottom: '10px', fontSize: '0.92rem', color: 'var(--text-main)' }}>
                           Q{qIdx + 1} <span style={{ color: 'var(--primary-cyan)', fontWeight: 500 }}>({q.sub_concept})</span>: {q.question}
                         </p>
+                        <ReadButton text={`${q.question}\n\n${q.options.join('\n')}`} title={`Revision question ${qIdx + 1}`} />
+                        {!isSubmitted && <VoiceChoiceInput options={q.options} onChoose={(option) => setAnswers((prev) => ({ ...prev, [qId]: option }))} />}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                           {q.options.map((opt, optIdx) => (
                             <label className={`mode-answer-option ${selectedAnswer === opt ? 'is-selected' : ''}`}
@@ -789,6 +793,7 @@ export default function Revise({ studentId, studentProfile, onRefreshProfile }) 
                       <p style={{ fontSize: '0.95rem', marginBottom: '16px', color: 'var(--text-main)' }}>
                         {verifyResult.message}
                       </p>
+                      <ReadButton text={verifyResult.message} title="Verification feedback" />
 
                       {verifyResult.remediation && (
                         <div
@@ -805,6 +810,7 @@ export default function Revise({ studentId, studentProfile, onRefreshProfile }) 
                           <p style={{ color: 'var(--text-sub)', fontSize: '0.9rem', lineHeight: 1.55 }}>
                             {verifyResult.remediation.explanation || verifyResult.remediation.content}
                           </p>
+                          <ReadButton text={verifyResult.remediation.explanation || verifyResult.remediation.content} title="Revision explanation" />
                         </div>
                       )}
                     </div>
