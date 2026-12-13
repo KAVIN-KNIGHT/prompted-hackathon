@@ -16,7 +16,7 @@ Scored on what the architecture actually needs:
 otherwise make on vibes.
 
   cp .env.example .env      # then put your inference key on the
-  python3 scripts/bakeoff.py  # OPENROUTER_API_KEY line
+  python3 scripts/bakeoff.py  # GEMINI_API_KEY line
 """
 import json, os, statistics, sys, time, urllib.error, urllib.request
 
@@ -34,19 +34,11 @@ def load_env(path=".env"):
 
 
 load_env()
-KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
+KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 if not KEY:
-    sys.exit("No OPENROUTER_API_KEY. Copy .env.example to .env and put your "
-             "inference key (sk-or-v1-...) on the OPENROUTER_API_KEY line.")
+    sys.exit("No GEMINI_API_KEY. Copy .env.example to .env and set your Gemini API key.")
 
-CANDIDATES = [
-    "qwen/qwen3.7-flash",
-    "openai/gpt-oss-120b",
-    "deepseek/deepseek-v4-flash-0731",
-    "z-ai/glm-5.3-flash",
-    "mistralai/mistral-small-3.2-24b-instruct",
-    "inclusionai/ling-3.0-flash",
-]
+CANDIDATES = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro"]
 TRIALS = 5
 RAW = "bakeoff_raw.txt"   # every response, so a 0/3 tells you WHY
 
@@ -77,7 +69,7 @@ def chat(model, timeout=90):
             "messages": [{"role": "system", "content": SYSTEM},
                          {"role": "user", "content": WEAK}]}
     req = urllib.request.Request(
-        "https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", data=json.dumps(body).encode(),
         headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"})
     t0 = time.time()
     try:
@@ -118,7 +110,7 @@ def score(text):
 
 PRICES = {}          # $/1M input, fetched live so ranking can weigh cost
 try:
-    _r = urllib.request.Request("https://openrouter.ai/api/v1/models",
+    _r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/openai/models",
                                 headers={"Authorization": f"Bearer {KEY}"})
     with urllib.request.urlopen(_r, timeout=60) as _f:
         for _m in json.load(_f)["data"]:

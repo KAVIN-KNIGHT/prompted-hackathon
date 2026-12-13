@@ -50,10 +50,10 @@ def settings(reload: bool = True) -> Settings:
         load_env()
     g = os.environ.get
     return Settings(
-        api_key               = g("OPENROUTER_API_KEY", "").strip(),
-        model                 = g("SLICE_MODEL", "inclusionai/ling-3.0-flash").strip(),
-        fallback_model        = g("SLICE_FALLBACK_MODEL", "mistralai/mistral-small-3.2-24b-instruct").strip(),
-        escalation_model      = g("SLICE_ESCALATION_MODEL", "anthropic/claude-haiku-4.5").strip(),
+        api_key               = g("GEMINI_API_KEY", "").strip(),
+        model                 = g("SLICE_MODEL", "gemini-2.5-flash").strip(),
+        fallback_model        = g("SLICE_FALLBACK_MODEL", "gemini-2.5-flash-lite").strip(),
+        escalation_model      = g("SLICE_ESCALATION_MODEL", "gemini-2.5-pro").strip(),
         max_tokens            = int(g("SLICE_MAX_TOKENS", "1200")),
         max_tokens_per_run    = int(g("SLICE_MAX_TOKENS_PER_RUN", "250000")),
         max_attempts_per_step = int(g("SLICE_MAX_ATTEMPTS_PER_STEP", "3")),

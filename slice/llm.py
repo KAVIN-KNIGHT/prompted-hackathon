@@ -33,7 +33,7 @@ from pydantic import BaseModel, ValidationError
 from .budget import Budget
 from .config import Settings
 
-API = "https://openrouter.ai/api/v1"
+API = "https://generativelanguage.googleapis.com/v1beta/openai"
 
 
 class ModelError(RuntimeError):

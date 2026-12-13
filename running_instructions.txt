@@ -1,6 +1,6 @@
 cd frontend
 npm run dev -- --host 127.0.0.1 --port 5173
-
+node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort
 
 backend
-.\.venv\Scripts\python.exe -m uvicorn server:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn server:app --host 127.0.0.1 --port 8000

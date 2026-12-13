@@ -67,7 +67,7 @@ from openai import OpenAI
 
 
 class LLMWrapper:
-    """Routes synchronous app calls across pinned NVIDIA NIM models."""
+    """Routes synchronous app calls across Gemini models."""
 
     def __init__(self, routes):
         self.routes = routes
@@ -123,26 +123,26 @@ class LLMWrapper:
 
 def get_llm():
     routes = []
-    nvidia_key = (os.getenv("NVIDIA_API_KEY") or "").strip()
-    if nvidia_key:
-        nvidia_model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
-        nvidia_fallbacks = [model.strip() for model in os.getenv("NVIDIA_FALLBACK_MODELS", "nvidia/nemotron-3-super-120b-a12b,mistralai/mistral-nemotron").split(",") if model.strip()]
+    gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if gemini_key:
+        gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        gemini_fallbacks = [model.strip() for model in os.getenv("GEMINI_FALLBACK_MODELS", "gemini-2.5-flash-lite").split(",") if model.strip()]
         routes.append({
-            "name": "NVIDIA NIM",
-            "client": OpenAI(base_url="https://integrate.api.nvidia.com/v1", api_key=nvidia_key, max_retries=1, timeout=60.0),
-            "models": [nvidia_model] + [model for model in nvidia_fallbacks if model != nvidia_model],
+            "name": "Gemini",
+            "client": OpenAI(base_url="https://generativelanguage.googleapis.com/v1beta/openai/", api_key=gemini_key, max_retries=1, timeout=60.0),
+            "models": [gemini_model] + [model for model in gemini_fallbacks if model != gemini_model],
         })
 
     if not routes:
         routes.append({
             "name": "Unconfigured",
             "client": OpenAI(
-                base_url="https://integrate.api.nvidia.com/v1",
-                api_key="missing-nvidia-api-key",
+                base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+                api_key="missing-gemini-api-key",
                 max_retries=0,
                 timeout=60.0,
             ),
-            "models": [os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3-super-120b-a12b")],
+            "models": [os.getenv("GEMINI_MODEL", "gemini-2.5-flash")],
         })
     return LLMWrapper(routes)
 

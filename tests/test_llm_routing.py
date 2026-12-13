@@ -25,34 +25,34 @@ def fake_client(outcomes):
 def test_router_falls_back_across_nvidia_models():
     nvidia, nvidia_calls = fake_client([RuntimeError("503 unavailable"), RuntimeError("503 unavailable"), "fallback worked"])
     llm = LLMWrapper([
-        {"name": "NVIDIA NIM", "client": nvidia, "models": ["nvidia/nemotron-primary", "nvidia/nemotron-fallback"]},
+        {"name": "Gemini", "client": nvidia, "models": ["gemini-primary", "gemini-fallback"]},
     ])
 
     assert llm.invoke("hello") == "fallback worked"
-    assert nvidia_calls.calls[0]["model"] == "nvidia/nemotron-primary"
-    assert nvidia_calls.calls[-1]["model"] == "nvidia/nemotron-fallback"
+    assert nvidia_calls.calls[0]["model"] == "gemini-primary"
+    assert nvidia_calls.calls[-1]["model"] == "gemini-fallback"
 
 
 def test_router_retries_without_unsupported_temperature():
     client, calls = fake_client([RuntimeError("temperature is not supported"), "clean retry"])
-    llm = LLMWrapper([{"name": "NVIDIA NIM", "client": client, "models": ["nvidia/nemotron"]}])
+    llm = LLMWrapper([{"name": "Gemini", "client": client, "models": ["gemini-2.5-flash"]}])
 
     assert llm.invoke("hello") == "clean retry"
     assert "temperature" in calls.calls[0]
     assert "temperature" not in calls.calls[1]
 
 
-def test_get_llm_uses_only_nvidia_even_when_openrouter_is_configured(monkeypatch):
-    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
+def test_get_llm_uses_gemini(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-openrouter-key")
     monkeypatch.setenv("OPENROUTER_MODEL", "openai/gpt-5.6-luna")
-    monkeypatch.setenv("NVIDIA_API_KEY", "test-nvidia-key")
-    monkeypatch.setenv("NVIDIA_MODEL", "nvidia/test-model")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-nvidia-key")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
 
     llm = get_llm()
 
-    assert llm.provider_name == "NVIDIA NIM"
-    assert llm.model_name == "nvidia/test-model"
-    assert [route["name"] for route in llm.routes] == ["NVIDIA NIM"]
+    assert llm.provider_name == "Gemini"
+    assert llm.model_name == "gemini-2.5-flash"
+    assert [route["name"] for route in llm.routes] == ["Gemini"]
 
 
 def test_progress_bundle_uses_exactly_one_nim_request(monkeypatch):
@@ -63,9 +63,9 @@ def test_progress_bundle_uses_exactly_one_nim_request(monkeypatch):
     ])
     client.with_options = lambda **kwargs: client
     fake_llm = SimpleNamespace(routes=[{
-        "name": "NVIDIA NIM",
+        "name": "Gemini",
         "client": client,
-        "models": ["nvidia/test-model"],
+        "models": ["gemini-2.5-flash"],
     }])
     monkeypatch.setattr(server, "llm", fake_llm)
 

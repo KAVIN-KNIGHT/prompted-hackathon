@@ -11,7 +11,7 @@ An interactive learning workspace built for the challenge: **create an original 
 - Review student activity in the teacher workspace.
 - Switch between light and dark themes.
 
-AI generation requires a working NVIDIA API key and an available model. Starting the app does not confirm that model requests work.
+AI generation requires a working Gemini API key and an available model. Starting the app does not confirm that model requests work.
 
 ## Technology
 
@@ -32,9 +32,9 @@ cd ..
 Copy-Item .env.example .env
 ```
 
-Fill in your own environment settings. The application uses `NVIDIA_API_KEY`, `NVIDIA_MODEL`, and `NVIDIA_FALLBACK_MODELS`. Choose models available to your provider account.
+Fill in your own environment settings. The application uses `GEMINI_API_KEY`, `GEMINI_MODEL`, and `GEMINI_FALLBACK_MODELS`. Choose models available to your provider account.
 
-The template's `OPENROUTER_*` settings belong to the separate starter kit under `slice/`. Keep `.env` private. Restart the backend after changing its settings.
+The separate starter kit under `slice/` uses the same Gemini key. Keep `.env` private. Restart the backend after changing its settings.
 
 ## Run locally
 

@@ -396,7 +396,7 @@ without rewriting any of this.
 | A BLOCK genuinely re-enters `DRAFTING` and writes a second `opportunity` | `replay` shows two, not one. **This is the one that proves it is an agent** | ☐ |
 | Three blocks stop the run in `FAILED` with a `failure` record | feed it a paragraph that cannot be saved | ☐ |
 | The store refuses an update | try to overwrite a version; expect the trigger to abort | ☐ |
-| A bad key produces a recorded failure, not a stack trace | blank `OPENROUTER_API_KEY`, run live, read the record | ☐ |
+| A bad key produces a recorded failure, not a stack trace | blank `GEMINI_API_KEY`, run live, read the record | ☐ |
 | Token counts survive a restart | kill mid-run, resume, check the counter continued | ☐ |
 
 ---

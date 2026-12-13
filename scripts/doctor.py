@@ -16,7 +16,7 @@ Checks, in the order that things actually fail:
 """
 import json, os, sqlite3, sys, urllib.error, urllib.request
 
-API = "https://openrouter.ai/api/v1"
+API = "https://generativelanguage.googleapis.com/v1beta/openai"
 OK, BAD, WARN, SKIP = "  ok  ", " FAIL ", " warn ", " skip "
 fails = skips = 0
 
@@ -65,30 +65,18 @@ print("\nagentic-slice-kit doctor\n" + "-" * 60)
 if not load_env():
     line(BAD, ".env not found", "Run:  cp .env.example .env   then paste your key.")
     sys.exit(1)
-key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+key = os.environ.get("GEMINI_API_KEY", "").strip()
 line(OK, ".env loaded")
 if not key:
-    line(BAD, "OPENROUTER_API_KEY is empty",
+    line(BAD, "GEMINI_API_KEY is empty",
          "Paste the key from the registration desk into .env, then rerun.")
 
 # 2 --------------------------------------------------------------------------
 if not key:
     line(SKIP, "credit check - needs a key")
 else:
-  st, me = get("/key", key)
-  if st != 200:
-    line(BAD, f"key rejected (HTTP {st})", json.dumps(me)[:160])
-  else:
-    d = me.get("data", {})
-    used, lim = d.get("usage"), d.get("limit")
-    if lim:
-        left = float(lim) - float(used or 0)
-        pct = 100 * left / float(lim)
-        line(OK if pct > 25 else WARN,
-             f"key works - ${left:.3f} of ${float(lim):.2f} left ({pct:.0f}%)",
-             "" if pct > 25 else "Running low. Lower SLICE_MAX_TOKENS or see the desk.")
-    else:
-        line(OK, f"key works - ${float(used or 0):.3f} used, no cap set")
+  st, me = get("/models", key)
+  line(OK if st == 200 else BAD, f"Gemini model access HTTP {st}", "" if st == 200 else json.dumps(me)[:160])
 
 # 3 --------------------------------------------------------------------------
 for var in ("SLICE_MODEL", "SLICE_FALLBACK_MODEL", "SLICE_ESCALATION_MODEL"):

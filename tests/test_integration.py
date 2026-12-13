@@ -27,7 +27,7 @@ from slice.store import Store
 
 S = settings()
 needs_key = pytest.mark.skipif(
-    not S.api_key, reason="no OPENROUTER_API_KEY - copy .env.example to .env")
+    not S.api_key, reason="no GEMINI_API_KEY - copy .env.example to .env")
 
 
 class Verdict(BaseModel):

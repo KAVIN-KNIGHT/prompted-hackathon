@@ -85,7 +85,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         from slice.llm import complete as call
         st = load_settings()
         if not st.api_key:
-            print(_c("No OPENROUTER_API_KEY in .env.", RED),
+            print(_c("No GEMINI_API_KEY in .env.", RED),
                   "\nRun with --stub to prove the wiring without a key.")
             return 2
 
