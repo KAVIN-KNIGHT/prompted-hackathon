@@ -292,7 +292,7 @@ export default function ScheduleModal({
         className="schedule-modal-card"
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: 'linear-gradient(135deg, #0d192c 0%, #10243e 100%)',
+          background: 'var(--accent-soft)',
           border: `1px solid ${isRevise ? 'rgba(45, 212, 191, 0.35)' : 'rgba(168, 85, 247, 0.35)'}`,
           boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 0, 0, 0.4)',
           borderRadius: '16px',
@@ -301,7 +301,7 @@ export default function ScheduleModal({
           maxHeight: '85vh',
           display: 'flex',
           flexDirection: 'column',
-          color: '#e2e8f0',
+          color: 'var(--text-main)',
           position: 'relative',
           boxSizing: 'border-box',
           overflow: 'hidden'
@@ -314,7 +314,7 @@ export default function ScheduleModal({
           justifyContent: 'space-between',
           padding: '18px 24px',
           borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          background: 'rgba(13, 25, 44, 0.9)',
+          background: 'var(--surface-raised)',
           flexShrink: 0
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -335,10 +335,10 @@ export default function ScheduleModal({
               <Calendar size={22} color="#ffffff" />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.2rem', fontWeight: 700, margin: 0, color: '#f8fafc' }}>
+              <h2 style={{ fontSize: '1.2rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
                 Schedule {modeTitle}
               </h2>
-              <p style={{ margin: '2px 0 0 0', fontSize: '0.82rem', color: '#94a3b8' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: '0.82rem', color: 'var(--text-sub)' }}>
                 Pick calendar day & alert times. Reminders are dispatched directly to your email.
               </p>
             </div>
@@ -350,7 +350,7 @@ export default function ScheduleModal({
             style={{
               background: 'rgba(255, 255, 255, 0.06)',
               border: 'none',
-              color: '#94a3b8',
+              color: 'var(--text-sub)',
               borderRadius: '8px',
               padding: '6px',
               cursor: 'pointer',
@@ -402,7 +402,7 @@ export default function ScheduleModal({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    color: '#38bdf8',
+                    color: 'var(--primary-cyan)',
                     textDecoration: 'underline',
                     fontWeight: 700,
                     fontSize: '0.82rem'
@@ -420,7 +420,7 @@ export default function ScheduleModal({
           {/* Topic selection */}
           <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '12px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '5px' }}>
+              <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-sub)', marginBottom: '5px' }}>
                 Topic to {isRevise ? 'Revise' : 'Test'} *
               </label>
               {availableTopics.length > 0 ? (
@@ -432,9 +432,9 @@ export default function ScheduleModal({
                       flex: 1,
                       padding: '8px 12px',
                       borderRadius: '8px',
-                      background: '#1e293b',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.88rem'
                     }}
                   >
@@ -454,9 +454,9 @@ export default function ScheduleModal({
                     width: '100%',
                     padding: '8px 12px',
                     borderRadius: '8px',
-                    background: '#1e293b',
+                    background: 'var(--surface-raised)',
                     border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#f8fafc',
+                    color: 'var(--text-main)',
                     fontSize: '0.88rem'
                   }}
                 />
@@ -465,7 +465,7 @@ export default function ScheduleModal({
 
             {/* Date selection */}
             <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '5px' }}>
+              <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-sub)', marginBottom: '5px' }}>
                 Study Day (Date) *
               </label>
               <input
@@ -478,9 +478,9 @@ export default function ScheduleModal({
                   width: '100%',
                   padding: '8px 12px',
                   borderRadius: '8px',
-                  background: '#1e293b',
+                  background: 'var(--surface-raised)',
                   border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#f8fafc',
+                  color: 'var(--text-main)',
                   fontSize: '0.88rem'
                 }}
               />
@@ -489,7 +489,7 @@ export default function ScheduleModal({
 
           {/* Multi-time alert slots */}
           <div style={{
-            background: 'rgba(15, 23, 42, 0.5)',
+            background: 'var(--surface-raised)',
             border: '1px solid rgba(255, 255, 255, 0.08)',
             borderRadius: '10px',
             padding: '14px'
@@ -498,7 +498,7 @@ export default function ScheduleModal({
               <label style={{ fontSize: '0.82rem', fontWeight: 650, color: themeColor, display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Clock size={15} /> Alert Times for This Day (Multi-Time Scheduling)
               </label>
-              <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
+              <span style={{ fontSize: '.75rem', color: 'var(--text-muted)' }}>
                 Pick multiple times to receive reminders
               </span>
             </div>
@@ -511,9 +511,9 @@ export default function ScheduleModal({
                 style={{
                   padding: '6px 10px',
                   borderRadius: '6px',
-                  background: '#1e293b',
+                  background: 'var(--surface-raised)',
                   border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#f8fafc',
+                  color: 'var(--text-main)',
                   fontSize: '0.85rem'
                 }}
               />
@@ -525,7 +525,7 @@ export default function ScheduleModal({
                   borderRadius: '6px',
                   background: 'rgba(255, 255, 255, 0.08)',
                   border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#f8fafc',
+                  color: 'var(--text-main)',
                   fontSize: '0.82rem',
                   cursor: 'pointer',
                   display: 'flex',
@@ -548,10 +548,10 @@ export default function ScheduleModal({
                     style={{
                       padding: '4px 8px',
                       borderRadius: '4px',
-                      background: 'rgba(30, 41, 59, 0.8)',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.08)',
-                      color: '#94a3b8',
-                      fontSize: '0.74rem',
+                      color: 'var(--text-sub)',
+                      fontSize: '.75rem',
                       cursor: 'pointer'
                     }}
                   >
@@ -564,7 +564,7 @@ export default function ScheduleModal({
             {/* List of active time slots */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {timeSlots.length === 0 ? (
-                <span style={{ fontSize: '0.78rem', color: '#f87171' }}>
+                <span style={{ fontSize: '0.78rem', color: 'var(--accent-red)' }}>
                   No time slots added. Please add at least one alert time.
                 </span>
               ) : (
@@ -611,18 +611,18 @@ export default function ScheduleModal({
           <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '12px' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                <label style={{ fontSize: '0.8rem', color: 'var(--text-sub)' }}>
                   Alert Email (from Profile) *
                 </label>
                 {emailServiceStatus.configured ? (
-                  <span style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 650 }}>
+                  <span style={{ fontSize: '.75rem', color: 'var(--accent-green)', fontWeight: 650 }}>
                     ✓ Real Gmail SMTP Active
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setShowSmtpConfig(true)}
-                    style={{ background: 'none', border: 'none', color: '#fbbf24', fontSize: '0.72rem', cursor: 'pointer', textDecoration: 'underline', padding: 0 }}
+                    style={{ background: 'none', border: 'none', color: 'var(--accent-warning)', fontSize: '.75rem', cursor: 'pointer', textDecoration: 'underline', padding: 0 }}
                   >
                     ⚙️ Setup Gmail Inbox Delivery
                   </button>
@@ -639,18 +639,18 @@ export default function ScheduleModal({
                     width: '100%',
                     padding: '8px 12px 8px 34px',
                     borderRadius: '8px',
-                    background: '#1e293b',
+                    background: 'var(--surface-raised)',
                     border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#f8fafc',
+                    color: 'var(--text-main)',
                     fontSize: '0.88rem'
                   }}
                 />
-                <Mail size={15} style={{ position: 'absolute', left: '10px', top: '10px', color: '#64748b' }} />
+                <Mail size={15} style={{ position: 'absolute', left: '10px', top: '10px', color: 'var(--text-muted)' }} />
               </div>
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>
+              <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-sub)', marginBottom: '4px' }}>
                 Study Goal / Note (optional)
               </label>
               <input
@@ -662,9 +662,9 @@ export default function ScheduleModal({
                   width: '100%',
                   padding: '8px 12px',
                   borderRadius: '8px',
-                  background: '#1e293b',
+                  background: 'var(--surface-raised)',
                   border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#f8fafc',
+                  color: 'var(--text-main)',
                   fontSize: '0.88rem'
                 }}
               />
@@ -681,7 +681,7 @@ export default function ScheduleModal({
                 borderRadius: '8px',
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: 'none',
-                color: '#cbd5e1',
+                color: 'var(--text-sub)',
                 fontSize: '0.85rem',
                 cursor: 'pointer'
               }}
@@ -698,7 +698,7 @@ export default function ScheduleModal({
                   ? 'linear-gradient(135deg, #0d9488, #0284c7)'
                   : 'linear-gradient(135deg, #9333ea, #6366f1)',
                 border: 'none',
-                color: '#ffffff',
+                color: 'var(--text-main)',
                 fontWeight: 650,
                 fontSize: '0.88rem',
                 cursor: saving ? 'wait' : 'pointer',
@@ -723,7 +723,7 @@ export default function ScheduleModal({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#94a3b8',
+                color: 'var(--text-sub)',
                 fontSize: '0.8rem',
                 fontWeight: 650,
                 cursor: 'pointer',
@@ -746,10 +746,10 @@ export default function ScheduleModal({
                 style={{
                   background: 'rgba(56, 189, 248, 0.15)',
                   border: '1px solid rgba(56, 189, 248, 0.3)',
-                  color: '#38bdf8',
+                  color: 'var(--primary-cyan)',
                   padding: '3px 10px',
                   borderRadius: '6px',
-                  fontSize: '0.74rem',
+                  fontSize: '.75rem',
                   fontWeight: 650,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -766,25 +766,25 @@ export default function ScheduleModal({
             <form onSubmit={handleSaveSmtp} style={{
               marginTop: '10px',
               padding: '14px',
-              background: 'rgba(15, 23, 42, 0.65)',
+              background: 'var(--surface-raised)',
               borderRadius: '10px',
               border: '1px solid rgba(45, 212, 191, 0.2)',
               display: 'flex',
               flexDirection: 'column',
               gap: '10px'
             }}>
-              <div style={{ fontSize: '0.8rem', color: '#f1f5f9', fontWeight: 650 }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-main)', fontWeight: 650 }}>
                 How to receive study alerts directly in your personal Gmail inbox:
               </div>
-              <p style={{ margin: 0, fontSize: '0.76rem', color: '#94a3b8', lineHeight: 1.5 }}>
-                1. Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer" style={{ color: '#38bdf8', textDecoration: 'underline' }}>Google App Passwords</a>.<br />
+              <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-sub)', lineHeight: 1.5 }}>
+                1. Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary-cyan)', textDecoration: 'underline' }}>Google App Passwords</a>.<br />
                 2. Type app name "Nexora" and generate a 16-character code.<br />
                 3. Paste the code below and click "Save & Verify".
               </p>
 
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '8px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8' }}>SMTP Host</label>
+                  <label style={{ display: 'block', fontSize: '.75rem', color: 'var(--text-sub)' }}>SMTP Host</label>
                   <input
                     type="text"
                     value={smtpHost}
@@ -794,15 +794,15 @@ export default function ScheduleModal({
                       width: '100%',
                       padding: '6px 8px',
                       borderRadius: '6px',
-                      background: '#1e293b',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.8rem'
                     }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8' }}>Port</label>
+                  <label style={{ display: 'block', fontSize: '.75rem', color: 'var(--text-sub)' }}>Port</label>
                   <input
                     type="number"
                     value={smtpPort}
@@ -812,9 +812,9 @@ export default function ScheduleModal({
                       width: '100%',
                       padding: '6px 8px',
                       borderRadius: '6px',
-                      background: '#1e293b',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.8rem'
                     }}
                   />
@@ -823,7 +823,7 @@ export default function ScheduleModal({
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8' }}>Your Gmail Address</label>
+                  <label style={{ display: 'block', fontSize: '.75rem', color: 'var(--text-sub)' }}>Your Gmail Address</label>
                   <input
                     type="email"
                     value={smtpUser}
@@ -833,15 +833,15 @@ export default function ScheduleModal({
                       width: '100%',
                       padding: '6px 8px',
                       borderRadius: '6px',
-                      background: '#1e293b',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.8rem'
                     }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8' }}>Google 16-Letter App Password</label>
+                  <label style={{ display: 'block', fontSize: '.75rem', color: 'var(--text-sub)' }}>Google 16-Letter App Password</label>
                   <input
                     type="password"
                     value={smtpPass}
@@ -851,9 +851,9 @@ export default function ScheduleModal({
                       width: '100%',
                       padding: '6px 8px',
                       borderRadius: '6px',
-                      background: '#1e293b',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.8rem'
                     }}
                   />
@@ -880,9 +880,9 @@ export default function ScheduleModal({
                   style={{
                     padding: '6px 16px',
                     borderRadius: '6px',
-                    background: 'linear-gradient(135deg, #0d9488, #0284c7)',
+                    background: 'var(--accent-soft)',
                     border: 'none',
-                    color: '#ffffff',
+                    color: 'var(--text-main)',
                     fontSize: '0.8rem',
                     fontWeight: 650,
                     cursor: 'pointer',
@@ -902,7 +902,7 @@ export default function ScheduleModal({
         {/* Existing schedules list */}
         <div style={{ marginTop: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-            <h4 style={{ fontSize: '0.9rem', fontWeight: 650, margin: 0, color: '#cbd5e1' }}>
+            <h4 style={{ fontSize: '0.9rem', fontWeight: 650, margin: 0, color: 'var(--text-sub)' }}>
               Existing Scheduled {modeTitle}s ({existingSchedules.length})
             </h4>
             <button
@@ -911,8 +911,8 @@ export default function ScheduleModal({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#2dd4bf',
-                fontSize: '0.74rem',
+                color: 'var(--primary-cyan)',
+                fontSize: '.75rem',
                 cursor: 'pointer',
                 textDecoration: 'underline'
               }}
@@ -922,9 +922,9 @@ export default function ScheduleModal({
           </div>
 
           {loading && existingSchedules.length === 0 ? (
-            <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Loading schedules...</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-sub)' }}>Loading schedules...</div>
           ) : existingSchedules.length === 0 ? (
-            <div style={{ fontSize: '0.82rem', color: '#64748b' }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
               No upcoming {mode} sessions scheduled yet.
             </div>
           ) : (
@@ -945,15 +945,15 @@ export default function ScheduleModal({
                       justifyContent: 'space-between',
                       padding: '8px 12px',
                       borderRadius: '8px',
-                      background: 'rgba(15, 23, 42, 0.6)',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.06)'
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#f1f5f9' }}>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-main)' }}>
                         {item.topic}
                       </div>
-                      <div style={{ fontSize: '0.76rem', color: '#94a3b8', display: 'flex', gap: '10px', marginTop: '2px', flexWrap: 'wrap' }}>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-sub)', display: 'flex', gap: '10px', marginTop: '2px', flexWrap: 'wrap' }}>
                         <span>📅 {item.date}</span>
                         <span>⏰ {Array.isArray(slots) ? slots.join(', ') : slots}</span>
                         {item.email && <span>✉️ {item.email}</span>}
@@ -966,7 +966,7 @@ export default function ScheduleModal({
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#ef4444',
+                        color: 'var(--accent-red)',
                         cursor: 'pointer',
                         padding: '6px',
                         borderRadius: '4px'

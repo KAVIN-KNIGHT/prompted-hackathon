@@ -72,12 +72,12 @@ export default function MascotAlert({
       <div
         style={{
           width: '380px',
-          background: 'linear-gradient(145deg, #0d1b2a 0%, #15273d 100%)',
+          background: 'var(--accent-soft)',
           border: '1px solid rgba(45, 212, 191, 0.35)',
           borderRadius: '16px',
           padding: '18px 20px',
           boxShadow: '0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(45, 212, 191, 0.15)',
-          color: '#f8fafc',
+          color: 'var(--text-main)',
           display: 'flex',
           flexDirection: 'column',
           gap: '12px',
@@ -141,7 +141,7 @@ export default function MascotAlert({
               </span>
             </div>
 
-            <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', fontWeight: 600, color: '#f1f5f9', lineHeight: 1.35 }}>
+            <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.35 }}>
               {type === 'pomodoro'
                 ? 'Break time is about to start, wanna take a small break?'
                 : 'Time to hydrate and stretch! Grab a glass of water and take a quick 1-minute walk 🚶💧'}
@@ -206,8 +206,8 @@ export default function MascotAlert({
                 />
               </div>
 
-              <span style={{ fontSize: '0.78rem', color: '#cbd5e1', fontWeight: 600 }}>
-                Auto Yes in <strong style={{ color: '#fbbf24', fontSize: '0.85rem' }}>{countdown}s</strong>
+              <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', fontWeight: 600 }}>
+                Auto Yes in <strong style={{ color: 'var(--accent-warning)', fontSize: '0.85rem' }}>{countdown}s</strong>
               </span>
             </div>
 
@@ -221,7 +221,7 @@ export default function MascotAlert({
                   borderRadius: '8px',
                   background: 'rgba(255, 255, 255, 0.08)',
                   border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#94a3b8',
+                  color: 'var(--text-sub)',
                   fontSize: '0.82rem',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -239,9 +239,9 @@ export default function MascotAlert({
                 style={{
                   padding: '6px 16px',
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #14b8a6, #0d9488)',
+                  background: 'var(--accent-soft)',
                   border: 'none',
-                  color: '#ffffff',
+                  color: 'var(--text-main)',
                   fontSize: '0.82rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -272,9 +272,9 @@ export default function MascotAlert({
               style={{
                 padding: '6px 16px',
                 borderRadius: '8px',
-                background: 'linear-gradient(135deg, #0284c7, #0369a1)',
+                background: 'var(--accent-soft)',
                 border: 'none',
-                color: '#ffffff',
+                color: 'var(--text-main)',
                 fontSize: '0.82rem',
                 fontWeight: 600,
                 cursor: 'pointer',

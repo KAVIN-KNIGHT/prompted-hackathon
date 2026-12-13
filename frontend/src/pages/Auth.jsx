@@ -19,6 +19,14 @@ export default function Auth({ onAuthenticated }) {
   const submit = async (event) => {
     event.preventDefault();
     setError('');
+    if (mode === 'register' && !/^[a-zA-Z0-9_]{3,32}$/.test(register.username)) {
+      setError('Username must be 3–32 characters using letters, numbers, or underscores.');
+      return;
+    }
+    if (mode === 'register' && !/(?=.*[A-Za-z])(?=.*\d).{8,}/.test(register.password)) {
+      setError('Use at least 8 characters with one letter and one number.');
+      return;
+    }
     if (mode === 'register' && register.password !== register.confirmPassword) {
       setError('Passwords do not match.');
       return;
@@ -58,14 +66,14 @@ export default function Auth({ onAuthenticated }) {
       <section className="auth-brand-panel">
         <div className="auth-brand"><span><GraduationCap size={24} /></span><div><strong>Nexora</strong><small>Adaptive learning workspace</small></div></div>
         <div className="auth-promise">
-          <span className="auth-eyebrow">NEXORA / STUDENT WORKSPACE</span>
-          <h1>Make room for<br />better learning.</h1>
+          <span className="auth-eyebrow">Learning workspace</span>
+          <h1>A place to learn.<br />And keep learning.</h1>
           <p>A focused place to study your material, practise what matters, and keep track of your progress.</p>
         </div>
         <div className="auth-feature-grid">
-          <div><strong>01 / Learn</strong><span>Work through your material</span></div>
-          <div><strong>02 / Practise</strong><span>Build understanding</span></div>
-          <div><strong>03 / Review</strong><span>See your progress</span></div>
+          <div><strong>Learn</strong><span>Work through your material</span></div>
+          <div><strong>Practise</strong><span>Build understanding</span></div>
+          <div><strong>Review</strong><span>See your progress</span></div>
         </div>
       </section>
 

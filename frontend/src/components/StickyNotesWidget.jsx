@@ -234,14 +234,13 @@ export default function StickyNotesWidget({ studentId = 'default' }) {
               width: '32px',
               height: '32px',
               borderRadius: '9px',
-              background: 'linear-gradient(135deg, #f59e0b, #d97706)',
-              color: '#ffffff',
-              boxShadow: '0 4px 12px rgba(245, 158, 11, 0.3)'
+              background: 'var(--accent-soft)',
+              color: 'var(--primary-cyan)'
             }}>
               <StickyNote size={18} />
             </span>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 750, color: '#f8fafc', margin: 0, letterSpacing: '-0.02em' }}>
-              My Study Sticky Desk
+              Study notes
             </h2>
             <span style={{
               fontSize: '0.72rem',
@@ -252,11 +251,11 @@ export default function StickyNotesWidget({ studentId = 'default' }) {
               padding: '2px 8px',
               borderRadius: '999px'
             }}>
-              {notes.length} {notes.length === 1 ? 'Sheet' : 'Sheets'}
+              {notes.length} {notes.length === 1 ? 'note' : 'notes'}
             </span>
           </div>
           <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: '#94a3b8' }}>
-            Your personal scratchpad for formulas, diagram snapshots, and quick revision thoughts.
+            Keep formulas, questions, and reference images handy.
           </p>
         </div>
 
@@ -281,20 +280,20 @@ export default function StickyNotesWidget({ studentId = 'default' }) {
               transition: 'all 0.2s ease'
             }}
           >
-            <Plus size={16} strokeWidth={2.4} /> Add Sticky Note
+            <Plus size={16} strokeWidth={2} /> Add note
           </button>
         </div>
       </div>
 
       {/* Empty State */}
       {notes.length === 0 && !loading && (
-        <div style={{
-          background: 'rgba(15, 23, 42, 0.45)',
-          border: '1px dashed rgba(245, 158, 11, 0.35)',
+        <div className="notes-empty-state" style={{
+          background: 'var(--surface)',
+          border: '1px dashed var(--border-strong)',
           borderRadius: '16px',
           padding: '40px 24px',
           textAlign: 'center',
-          color: '#94a3b8'
+          color: 'var(--text-sub)'
         }}>
           <div style={{
             width: '52px',
@@ -309,7 +308,7 @@ export default function StickyNotesWidget({ studentId = 'default' }) {
           }}>
             <StickyNote size={26} />
           </div>
-          <h3 style={{ fontSize: '1rem', color: '#f8fafc', margin: '0 0 6px' }}>No Sticky Notes Yet</h3>
+          <h3 style={{ fontSize: '1rem', color: 'var(--text-main)', margin: '0 0 6px' }}>No notes yet</h3>
           <p style={{ fontSize: '0.82rem', maxWidth: '420px', margin: '0 auto 18px', lineHeight: 1.5 }}>
             Pin formulas, homework tasks, or upload study screenshots here. They stay private to your student account.
           </p>

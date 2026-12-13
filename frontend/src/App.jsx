@@ -11,6 +11,7 @@ import Admin from './pages/Admin';
 import ProfileModal from './components/ProfileModal';
 import MascotAlert from './components/MascotAlert';
 import StudentNotificationCenter from './components/StudentNotificationCenter';
+import StudyTools from './components/StudyTools';
 
 export default function App() {
   const [currentMode, setMode] = useState('home');
@@ -26,6 +27,7 @@ export default function App() {
   };
   const [mascotAlert, setMascotAlert] = useState({ isOpen: false, type: 'pomodoro', breakMinutes: 5 });
   const [notifications, setNotifications] = useState([]);
+  const [studyToolsOpen, setStudyToolsOpen] = useState(false);
   const studySecondsRef = useRef(0);
   const hydrationSecondsRef = useRef(0);
 
@@ -38,6 +40,12 @@ export default function App() {
   const [currentTheme, setCurrentTheme] = useState(() => {
     return localStorage.getItem('nexora:theme') || localStorage.getItem('edunexus:theme') || 'nexus';
   });
+
+  useEffect(() => {
+    document.documentElement.dataset.fontScale = localStorage.getItem('nexora:font-scale') || 'normal';
+    document.documentElement.dataset.reducedMotion = localStorage.getItem('nexora:reduced-motion') || 'false';
+    document.documentElement.dataset.highContrast = localStorage.getItem('nexora:high-contrast') || 'false';
+  }, []);
 
   useEffect(() => {
     const theme = studentProfile?.theme || localStorage.getItem('nexora:theme') || localStorage.getItem('edunexus:theme') || 'nexus';
@@ -199,6 +207,7 @@ export default function App() {
         onLogout={handleLogout}
         currentTheme={currentTheme}
         onToggleTheme={handleToggleTheme}
+        onOpenStudyTools={() => setStudyToolsOpen(true)}
       />
       <main className="app-main"><div className="page-transition" key={currentMode}>
         {currentMode === 'home' && <Home setMode={setMode} studentId={studentId} studentProfile={studentProfile} learnerSummary={learnerSummary} onOpenProfile={openProfileModal} onSaveProfile={handleSaveStudentProfile} />}
@@ -210,6 +219,7 @@ export default function App() {
       <ProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} studentProfile={studentProfile} learnerSummary={learnerSummary} initialTab={profileModalTab} onSaveProfile={handleSaveStudentProfile} />
       <MascotAlert isOpen={mascotAlert.isOpen} type={mascotAlert.type} breakMinutes={mascotAlert.breakMinutes} onAccept={closeMascot} onDecline={closeMascot} />
       <StudentNotificationCenter notifications={notifications} onRead={markNotificationRead} onNavigate={setMode} />
+      <StudyTools isOpen={studyToolsOpen} onClose={() => setStudyToolsOpen(false)} studentId={studentId} currentMode={currentMode} />
     </div>
   );
 }

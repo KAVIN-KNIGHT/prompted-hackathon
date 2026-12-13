@@ -65,7 +65,7 @@ function TestThinkingIndicator({ topic, questionCount }) {
           {stages[stage]}
         </span>
       </div>
-      <p style={{ fontSize: '0.82rem', color: '#94a3b8', maxWidth: '440px', margin: '0 auto' }}>
+      <p style={{ fontSize: '0.82rem', color: 'var(--text-sub)', maxWidth: '440px', margin: '0 auto' }}>
         Nexora is compiling a custom test targeting your exact learning signals and conceptual boundary rules.
       </p>
     </div>
@@ -487,11 +487,11 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
       {/* Header */}
       <div className="glass-card mode-hero mode-hero--test" style={{ marginBottom: '24px' }}>
         <h2 className="mode-hero__title" style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <HelpCircle size={22} style={{ color: '#c084fc' }} />
-          Test mode — Adaptive Mastery Engine
+          <HelpCircle size={22} style={{ color: 'var(--primary-cyan)' }} />
+          Test
         </h2>
-        <p style={{ fontSize: '0.88rem', color: '#94a3b8' }}>
-          Configurable 5 to 25 question diagnostic tests with per-question timing analysis, pattern remediation (Text & Flashcards), and dynamic quiz looping.
+        <p style={{ fontSize: '0.88rem', color: 'var(--text-sub)' }}>
+          Choose a topic or upload material, then take a short test to see what needs practice.
         </p>
 
         <LanguageSelector compact value={outputLanguage} onChange={(value) => { setOutputLanguage(value); saveOutputLanguage(studentId, value); }} />
@@ -508,14 +508,14 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
             }}
             style={{
               borderColor: activeTab === 'studied_concept' ? '#c084fc' : 'rgba(255, 255, 255, 0.1)',
-              background: activeTab === 'studied_concept' ? 'rgba(168, 85, 247, 0.15)' : 'rgba(19, 34, 54, 0.72)',
+              background: activeTab === 'studied_concept' ? 'rgba(168, 85, 247, 0.15)' : 'var(--surface-raised)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px'
             }}
           >
-            <BookOpen size={16} style={{ color: activeTab === 'studied_concept' ? '#c084fc' : '#94a3b8' }} />
-            1. Test on Studied Concept
+            <BookOpen size={16} style={{ color: activeTab === 'studied_concept' ? '#c084fc' : 'var(--text-sub)' }} />
+            Your topics
           </button>
 
           <button
@@ -528,14 +528,14 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
             }}
             style={{
               borderColor: activeTab === 'uploaded_file' ? '#c084fc' : 'rgba(255, 255, 255, 0.1)',
-              background: activeTab === 'uploaded_file' ? 'rgba(168, 85, 247, 0.15)' : 'rgba(19, 34, 54, 0.72)',
+              background: activeTab === 'uploaded_file' ? 'rgba(168, 85, 247, 0.15)' : 'var(--surface-raised)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px'
             }}
           >
-            <Upload size={16} style={{ color: activeTab === 'uploaded_file' ? '#c084fc' : '#94a3b8' }} />
-            2. Upload File to Test on Any Concept
+            <Upload size={16} style={{ color: activeTab === 'uploaded_file' ? '#c084fc' : 'var(--text-sub)' }} />
+            Uploaded material
           </button>
 
           <button className="mode-schedule-button mode-schedule-button--test"
@@ -547,9 +547,9 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
               gap: '8px',
               padding: '8px 16px',
               borderRadius: '8px',
-              background: 'linear-gradient(135deg, #9333ea, #6366f1)',
+              background: 'var(--accent-soft)',
               border: 'none',
-              color: '#ffffff',
+              color: 'var(--text-main)',
               fontSize: '0.85rem',
               fontWeight: 650,
               cursor: 'pointer',
@@ -563,13 +563,13 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
 
       {/* QUESTION COUNT SELECTOR (Min: 5, Max: 25) */}
       {!quizData && (
-        <div className="glass-card assessment-config" style={{ marginBottom: '24px', padding: '18px 22px', background: 'rgba(15, 23, 42, 0.75)' }}>
+        <div className="glass-card assessment-config" style={{ marginBottom: '24px', padding: '18px 22px', background: 'var(--surface-raised)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
             <div>
-              <span style={{ fontSize: '0.92rem', fontWeight: 650, color: '#f8fafc', display: 'block' }}>
+              <span style={{ fontSize: '0.92rem', fontWeight: 650, color: 'var(--text-main)', display: 'block' }}>
                 Assessment Length (Min: 5, Max: 25 questions)
               </span>
-              <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+              <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)' }}>
                 Configure the number of targeted questions generated for your quiz.
               </span>
             </div>
@@ -587,8 +587,8 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                     fontSize: '0.82rem',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    background: questionCount === cnt ? 'linear-gradient(135deg, #a855f7, #c084fc)' : 'rgba(30, 41, 59, 0.8)',
-                    color: questionCount === cnt ? '#ffffff' : '#cbd5e1',
+                    background: questionCount === cnt ? 'linear-gradient(135deg, #a855f7, #c084fc)' : 'var(--surface-raised)',
+                    color: questionCount === cnt ? '#ffffff' : 'var(--text-sub)',
                     border: questionCount === cnt ? '1px solid #c084fc' : '1px solid rgba(148, 163, 184, 0.2)',
                     transition: 'all 0.15s ease'
                   }}
@@ -608,9 +608,9 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                   width: '64px',
                   padding: '6px 8px',
                   borderRadius: '8px',
-                  background: 'rgba(15, 23, 42, 0.9)',
+                  background: 'var(--surface-raised)',
                   border: '1px solid rgba(148, 163, 184, 0.3)',
-                  color: '#c084fc',
+                  color: 'var(--primary-cyan)',
                   fontWeight: 700,
                   fontSize: '0.85rem',
                   textAlign: 'center'
@@ -623,15 +623,15 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
 
       {/* SAVED TEST SESSIONS DRAWER / SHELF */}
       {!quizData && allSavedSessions.length > 0 && (
-        <div className="glass-card mode-session-shelf mode-session-shelf--test" style={{ marginBottom: '26px', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(192, 132, 252, 0.3)' }}>
+        <div className="glass-card mode-session-shelf mode-session-shelf--test" style={{ marginBottom: '26px', background: 'var(--surface-raised)', border: '1px solid rgba(192, 132, 252, 0.3)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <History size={18} style={{ color: '#c084fc' }} />
-              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc', margin: 0 }}>
+              <History size={18} style={{ color: 'var(--primary-cyan)' }} />
+              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
                 Saved Test Sessions ({allSavedSessions.length})
               </h4>
             </div>
-            <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)' }}>
               Click any session to open & review questions, answers, and timings
             </span>
           </div>
@@ -646,7 +646,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                   style={{
                     padding: '12px 14px',
                     borderRadius: '10px',
-                    background: 'rgba(30, 41, 59, 0.75)',
+                    background: 'var(--surface-raised)',
                     border: '1px solid rgba(192, 132, 252, 0.25)',
                     cursor: 'pointer',
                     display: 'flex',
@@ -668,22 +668,22 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                 >
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
-                      <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc' }}>
+                      <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main)' }}>
                         {s.title}
                       </span>
                       <span
                         className={`badge ${s.passed ? 'badge-mastered' : isCompleted ? 'badge-revision' : 'badge-learning'}`}
-                        style={{ fontSize: '0.7rem', padding: '2px 7px' }}
+                        style={{ fontSize: '.75rem', padding: '2px 7px' }}
                       >
                         {isCompleted ? (s.passed ? '✓ Mastered' : 'Remediation') : 'In Progress'}
                       </span>
                     </div>
 
-                    <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '3px' }}>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-sub)', marginTop: '3px' }}>
                       {s.subsection === 'uploaded_file' ? `📄 ${s.document_name || s.topic}` : `📚 ${s.topic}`}
                     </div>
 
-                    <div style={{ fontSize: '0.75rem', color: '#cbd5e1', display: 'flex', gap: '10px', marginTop: '8px', flexWrap: 'wrap' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-sub)', display: 'flex', gap: '10px', marginTop: '8px', flexWrap: 'wrap' }}>
                       <span>{s.question_count} Qs</span>
                       {s.score !== null && (
                         <span style={{ color: s.passed ? '#34d399' : '#f87171', fontWeight: 700 }}>
@@ -697,7 +697,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(148, 163, 184, 0.12)', paddingTop: '8px' }}>
-                    <span style={{ fontSize: '0.78rem', color: '#c084fc', fontWeight: 650, display: 'flex', alignItems: 'center', gap: '3px' }}>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--primary-cyan)', fontWeight: 650, display: 'flex', alignItems: 'center', gap: '3px' }}>
                       Open Test <ChevronRight size={13} />
                     </span>
 
@@ -707,13 +707,13 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#64748b',
+                        color: 'var(--text-muted)',
                         padding: '4px',
                         borderRadius: '4px',
                         cursor: 'pointer'
                       }}
                       onMouseEnter={(e) => (e.currentTarget.style.color = '#ef4444')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = '#64748b')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
                     >
                       <Trash2 size={13} />
                     </button>
@@ -731,7 +731,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
           {/* SUBSECTION A: TEST ON STUDIED CONCEPT */}
           {activeTab === 'studied_concept' && (
             <div>
-              <h3 className="mode-section-title" style={{ fontSize: '1.1rem', color: '#c084fc', marginBottom: '16px' }}>
+              <h3 className="mode-section-title" style={{ fontSize: '1.1rem', color: 'var(--primary-cyan)', marginBottom: '16px' }}>
                 Select a Studied Concept from Learn ({topics.length})
               </h3>
 
@@ -741,10 +741,10 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                 </div>
               ) : topics.length === 0 ? (
                 <div className="glass-card mode-state-card mode-state-card--empty" style={{ textAlign: 'center', padding: '40px' }}>
-                  <p style={{ fontSize: '1rem', color: '#94a3b8' }}>
+                  <p style={{ fontSize: '1rem', color: 'var(--text-sub)' }}>
                     No active studied concepts found in <strong>{studentProfile?.name ? `${studentProfile.name}'s` : 'your'}</strong> Learn workspace yet.
                   </p>
-                  <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '8px' }}>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '8px' }}>
                     Go to <strong>LEARN</strong> to start a lesson or upload notes!
                   </p>
                 </div>
@@ -772,7 +772,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                       >
                         <div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                            <h4 style={{ fontSize: '1.12rem', fontWeight: 700, color: '#f8fafc' }}>
+                            <h4 style={{ fontSize: '1.12rem', fontWeight: 700, color: 'var(--text-main)' }}>
                               {t.topic}
                             </h4>
                             <span className={`badge ${t.status === 'MASTERED' ? 'badge-mastered' : 'badge-revision'}`}>
@@ -781,7 +781,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                           </div>
 
                           {t.document_name && (
-                            <div style={{ fontSize: '0.78rem', color: '#38bdf8', marginBottom: '8px' }}>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--primary-cyan)', marginBottom: '8px' }}>
                               Source: {t.document_name}
                             </div>
                           )}
@@ -797,7 +797,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                                 alignItems: 'center',
                                 gap: '6px',
                                 fontSize: '0.76rem',
-                                color: '#c084fc',
+                                color: 'var(--primary-cyan)',
                                 background: 'rgba(192, 132, 252, 0.12)',
                                 border: '1px solid rgba(192, 132, 252, 0.25)',
                                 padding: '3px 8px',
@@ -813,17 +813,17 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
 
                           {t.misconceptions && t.misconceptions.length > 0 && (
                             <div style={{ background: 'rgba(239, 68, 68, 0.12)', padding: '10px 12px', borderRadius: '8px', marginBottom: '12px', border: '1px solid rgba(239, 68, 68, 0.25)' }}>
-                              <div style={{ fontSize: '0.72rem', color: '#f87171', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                              <div style={{ fontSize: '.75rem', color: 'var(--accent-red)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
                                 <AlertCircle size={13} /> KNOWN WEAKNESS
                               </div>
-                              <div style={{ fontSize: '0.82rem', color: '#fca5a5', marginTop: '3px' }}>
+                              <div style={{ fontSize: '0.82rem', color: 'var(--accent-red)', marginTop: '3px' }}>
                                 {t.misconceptions[0].misconception}
                               </div>
                             </div>
                           )}
 
                           {t.weak_subconcepts && t.weak_subconcepts.length > 0 && (
-                            <div style={{ fontSize: '0.82rem', color: '#f87171', marginBottom: '12px' }}>
+                            <div style={{ fontSize: '0.82rem', color: 'var(--accent-red)', marginBottom: '12px' }}>
                               Weak Areas: {t.weak_subconcepts.join(', ')}
                             </div>
                           )}
@@ -840,7 +840,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                             width: '100%',
                             justifyContent: 'center',
                             marginTop: '16px',
-                            background: 'linear-gradient(135deg, #a855f7, #c084fc)'
+                            background: 'var(--accent-soft)'
                           }}
                         >
                           Start {questionCount}-Question Test on {t.topic} →
@@ -857,10 +857,10 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
           {activeTab === 'uploaded_file' && (
             <div>
               <div className="glass-card test-upload-card" style={{ marginBottom: '24px' }}>
-                <h3 style={{ fontSize: '1.15rem', color: '#c084fc', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h3 style={{ fontSize: '1.15rem', color: 'var(--primary-cyan)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <FileText size={18} /> Upload Document to Test Concept
                 </h3>
-                <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '18px' }}>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-sub)', marginBottom: '18px' }}>
                   Questions will be generated strictly and exclusively from the uploaded document content.
                 </p>
 
@@ -873,17 +873,17 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                       alignItems: 'center',
                       gap: '8px',
                       padding: '12px 20px',
-                      background: 'rgba(30, 41, 59, 0.8)',
+                      background: 'var(--surface-raised)',
                       borderColor: '#c084fc'
                     }}
                   >
-                    <Upload size={16} style={{ color: '#c084fc' }} />
+                    <Upload size={16} style={{ color: 'var(--primary-cyan)' }} />
                     <span>{uploading ? 'Uploading & parsing...' : 'Choose PDF or TXT File'}</span>
                     <input type="file" accept=".pdf,.txt" onChange={handleFileUpload} style={{ display: 'none' }} />
                   </label>
 
                   {uploadedFile && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#34d399', fontSize: '0.9rem', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-green)', fontSize: '0.9rem', fontWeight: 600 }}>
                       <CheckCircle2 size={16} /> Ready: {uploadedFile}
                     </div>
                   )}
@@ -891,7 +891,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
 
                 {availableDocs.length > 0 && (
                   <div style={{ marginTop: '20px' }}>
-                    <span style={{ fontSize: '0.8rem', color: '#94a3b8', display: 'block', marginBottom: '8px' }}>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--text-sub)', display: 'block', marginBottom: '8px' }}>
                       Or choose from previously uploaded documents:
                     </span>
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -908,9 +908,9 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                             borderRadius: '8px',
                             fontSize: '0.82rem',
                             cursor: 'pointer',
-                            background: uploadedFile === doc ? 'rgba(168, 85, 247, 0.3)' : 'rgba(30, 41, 59, 0.6)',
+                            background: uploadedFile === doc ? 'rgba(168, 85, 247, 0.3)' : 'var(--surface-raised)',
                             border: uploadedFile === doc ? '1px solid #c084fc' : '1px solid rgba(148, 163, 184, 0.2)',
-                            color: uploadedFile === doc ? '#f8fafc' : '#cbd5e1'
+                            color: uploadedFile === doc ? 'var(--text-main)' : 'var(--text-sub)'
                           }}
                         >
                           📄 {doc}
@@ -925,7 +925,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                     <button
                       className="btn-primary"
                       onClick={() => handleStartTest(uploadedFile, uploadedFile, 1)}
-                      style={{ background: 'linear-gradient(135deg, #a855f7, #c084fc)' }}
+                      style={{ background: 'var(--accent-soft)' }}
                     >
                       Start {questionCount}-Question Test on {uploadedFile} →
                     </button>
@@ -939,8 +939,8 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
           {savedSessions.length > 0 && (
             <div className="glass-card mode-session-shelf mode-session-shelf--test" style={{ marginTop: '30px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                <History size={18} style={{ color: '#c084fc' }} />
-                <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc', margin: 0 }}>
+                <History size={18} style={{ color: 'var(--primary-cyan)' }} />
+                <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
                   Saved Test Sessions for {selectedTopic || uploadedFile} ({savedSessions.length})
                 </h4>
               </div>
@@ -953,7 +953,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                     style={{
                       padding: '10px 14px',
                       borderRadius: '10px',
-                      background: 'rgba(30, 41, 59, 0.7)',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(148, 163, 184, 0.2)',
                       display: 'flex',
                       alignItems: 'center',
@@ -964,18 +964,18 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = '#c084fc';
-                      e.currentTarget.style.background = 'rgba(30, 41, 59, 0.9)';
+                      e.currentTarget.style.background = 'var(--surface-raised)';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.borderColor = 'rgba(148, 163, 184, 0.2)';
-                      e.currentTarget.style.background = 'rgba(30, 41, 59, 0.7)';
+                      e.currentTarget.style.background = 'var(--surface-raised)';
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 650, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        {s.title} <ChevronRight size={12} style={{ color: '#c084fc' }} />
+                      <div style={{ fontSize: '0.86rem', fontWeight: 650, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        {s.title} <ChevronRight size={12} style={{ color: 'var(--primary-cyan)' }} />
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'flex', gap: '8px', marginTop: '3px' }}>
+                      <div style={{ fontSize: '.75rem', color: 'var(--text-sub)', display: 'flex', gap: '8px', marginTop: '3px' }}>
                         <span>{s.question_count} Qs</span>
                         {s.score !== null && (
                           <span style={{ color: s.passed ? '#34d399' : '#f87171', fontWeight: 700 }}>
@@ -994,12 +994,12 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#64748b',
+                        color: 'var(--text-muted)',
                         padding: '4px',
                         cursor: 'pointer'
                       }}
                       onMouseEnter={(e) => (e.currentTarget.style.color = '#ef4444')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = '#64748b')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
                     >
                       <Trash2 size={13} />
                     </button>
@@ -1040,7 +1040,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
               <div className="test-live-timer"
                 style={{
-                  background: 'rgba(30, 41, 59, 0.8)',
+                  background: 'var(--surface-raised)',
                   padding: '6px 14px',
                   borderRadius: '99px',
                   border: '1px solid rgba(192, 132, 252, 0.3)',
@@ -1049,7 +1049,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                   gap: '6px',
                   fontSize: '0.84rem',
                   fontWeight: 650,
-                  color: '#c084fc'
+                  color: 'var(--primary-cyan)'
                 }}
               >
                 <Clock size={15} /> Question Time: {formatSeconds(currentElapsed)}
@@ -1083,13 +1083,13 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                       ? 'linear-gradient(135deg, #a855f7, #c084fc)'
                       : isAnswered
                       ? 'rgba(52, 211, 153, 0.2)'
-                      : 'rgba(30, 41, 59, 0.7)',
+                      : 'var(--surface-raised)',
                     border: isCurrent
                       ? '2px solid #ffffff'
                       : isAnswered
                       ? '1px solid rgba(52, 211, 153, 0.4)'
                       : '1px solid rgba(148, 163, 184, 0.2)',
-                    color: isCurrent ? '#ffffff' : isAnswered ? '#6ee7b7' : '#94a3b8',
+                    color: isCurrent ? '#ffffff' : isAnswered ? '#6ee7b7' : 'var(--text-sub)',
                     flexShrink: 0
                   }}
                 >
@@ -1108,15 +1108,15 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
             return (
               <div className="glass-card active-question-card" style={{ padding: '26px', marginBottom: '20px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#c084fc', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--primary-cyan)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>
                     Concept: {q.sub_concept}
                   </span>
-                  <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)' }}>
                     Time spent: {formatSeconds(questionTimings[qId] || 0 + currentElapsed)}
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.15rem', color: '#f8fafc', lineHeight: 1.5, marginBottom: '22px' }}>
+                <h3 style={{ fontSize: '1.15rem', color: 'var(--text-main)', lineHeight: 1.5, marginBottom: '22px' }}>
                   {q.question}
                 </h3>
 
@@ -1134,10 +1134,10 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                           cursor: 'pointer',
                           padding: '12px 16px',
                           borderRadius: '10px',
-                          background: isChecked ? 'rgba(168, 85, 247, 0.18)' : 'rgba(30, 41, 59, 0.6)',
+                          background: isChecked ? 'rgba(168, 85, 247, 0.18)' : 'var(--surface-raised)',
                           border: isChecked ? '1px solid #c084fc' : '1px solid rgba(148, 163, 184, 0.18)',
                           transition: 'all 0.15s ease',
-                          color: isChecked ? '#f8fafc' : '#cbd5e1',
+                          color: isChecked ? 'var(--text-main)' : 'var(--text-sub)',
                           fontSize: '0.94rem'
                         }}
                       >
@@ -1170,7 +1170,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                       <button
                         className="btn-primary"
                         onClick={() => handleSelectQuestion(currentQIndex + 1)}
-                        style={{ background: 'linear-gradient(135deg, #a855f7, #c084fc)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                        style={{ background: 'var(--accent-soft)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                       >
                         Next <ArrowRight size={16} />
                       </button>
@@ -1179,7 +1179,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                         className="btn-primary"
                         onClick={handleSubmitQuiz}
                         disabled={submitting}
-                        style={{ background: 'linear-gradient(135deg, #22c55e, #16a34a)', boxShadow: '0 4px 14px rgba(34, 197, 94, 0.3)' }}
+                        style={{ background: 'var(--accent-soft)', boxShadow: '0 4px 14px rgba(34, 197, 94, 0.3)' }}
                       >
                         {submitting ? 'Analyzing & Scoring...' : 'Submit All Answers'}
                       </button>
@@ -1212,7 +1212,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
 
             {viewingSavedSession && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(192, 132, 252, 0.15)', border: '1px solid rgba(192, 132, 252, 0.35)', padding: '6px 14px', borderRadius: '8px' }}>
-                <History size={14} style={{ color: '#c084fc' }} />
+                <History size={14} style={{ color: 'var(--primary-cyan)' }} />
                 <span style={{ fontSize: '0.82rem', color: '#f3e8ff', fontWeight: 650 }}>
                   Viewing: {viewingSavedSession.title}
                 </span>
@@ -1227,27 +1227,27 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                 <span className={`badge ${submitResult.passed ? 'badge-mastered' : 'badge-revision'}`} style={{ fontSize: '1rem', padding: '6px 14px', marginBottom: '8px', display: 'inline-block' }}>
                   {submitResult.passed ? '✓ MASTERED' : '⚠ WEAKNESS DETECTED'}
                 </span>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#f8fafc' }}>
+                <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)' }}>
                   Marks: {submitResult.marks} / {submitResult.total} ({Math.round(submitResult.score * 100)}%)
                 </h3>
               </div>
 
               {/* Timing Analysis Metric Pills */}
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <div style={{ background: 'rgba(30, 41, 59, 0.7)', padding: '8px 14px', borderRadius: '10px', border: '1px solid rgba(148, 163, 184, 0.15)' }}>
-                  <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', display: 'block' }}>
+                <div style={{ background: 'var(--surface-raised)', padding: '8px 14px', borderRadius: '10px', border: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                  <span style={{ fontSize: '.75rem', color: 'var(--text-sub)', textTransform: 'uppercase', display: 'block' }}>
                     Total Time
                   </span>
-                  <span style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc' }}>
+                  <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     {formatSeconds(submitResult.total_time_seconds)}
                   </span>
                 </div>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.7)', padding: '8px 14px', borderRadius: '10px', border: '1px solid rgba(148, 163, 184, 0.15)' }}>
-                  <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', display: 'block' }}>
+                <div style={{ background: 'var(--surface-raised)', padding: '8px 14px', borderRadius: '10px', border: '1px solid rgba(148, 163, 184, 0.15)' }}>
+                  <span style={{ fontSize: '.75rem', color: 'var(--text-sub)', textTransform: 'uppercase', display: 'block' }}>
                     Average / Question
                   </span>
-                  <span style={{ fontSize: '1rem', fontWeight: 700, color: '#38bdf8' }}>
+                  <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--primary-cyan)' }}>
                     {formatSeconds(submitResult.average_time_per_question)}
                   </span>
                 </div>
@@ -1255,7 +1255,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
             </div>
 
             {submitResult.flagged_hesitations && submitResult.flagged_hesitations.length > 0 && (
-              <div style={{ background: 'rgba(245, 158, 11, 0.12)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(245, 158, 11, 0.25)', color: '#fbbf24', fontSize: '0.84rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ background: 'rgba(245, 158, 11, 0.12)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(245, 158, 11, 0.25)', color: 'var(--accent-warning)', fontSize: '0.84rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Clock size={16} />
                 Notice: Long hesitation was measured on {submitResult.flagged_hesitations.length} question(s). These are highlighted below as priority review points.
               </div>
@@ -1270,18 +1270,18 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
               style={{
                 marginBottom: '28px',
                 padding: '24px',
-                background: 'linear-gradient(145deg, rgba(30, 27, 75, 0.7), rgba(15, 23, 42, 0.9))',
+                background: 'var(--accent-soft)',
                 border: '1px solid rgba(192, 132, 252, 0.4)',
                 boxShadow: '0 8px 30px rgba(0,0,0,0.35)'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#c084fc', marginBottom: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--primary-cyan)', marginBottom: '8px' }}>
                 <Sparkles size={20} />
                 <h4 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>
                   Do you want to revise and make your concept strong?
                 </h4>
               </div>
-              <p style={{ fontSize: '0.9rem', color: '#cbd5e1', lineHeight: 1.5, marginBottom: '20px' }}>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-sub)', lineHeight: 1.5, marginBottom: '20px' }}>
                 Nexora can analyze your test answer patterns and synthesize a personalized review to eliminate any misunderstandings before you test again.
               </p>
 
@@ -1289,7 +1289,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                 <button
                   className="btn-primary"
                   onClick={() => setLoopStep('choose_format')}
-                  style={{ background: 'linear-gradient(135deg, #a855f7, #c084fc)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                  style={{ background: 'var(--accent-soft)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                 >
                   <Check size={16} /> Yes, Revise & Strengthen Concepts
                 </button>
@@ -1312,14 +1312,14 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
               style={{
                 marginBottom: '28px',
                 padding: '24px',
-                background: 'linear-gradient(145deg, rgba(30, 27, 75, 0.7), rgba(15, 23, 42, 0.9))',
+                background: 'var(--accent-soft)',
                 border: '1px solid rgba(192, 132, 252, 0.4)'
               }}
             >
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc', marginBottom: '8px' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '8px' }}>
                 How would you like to review your weak areas?
               </h4>
-              <p style={{ fontSize: '0.88rem', color: '#94a3b8', marginBottom: '18px' }}>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-sub)', marginBottom: '18px' }}>
                 Select your preferred learning modality to analyze your test patterns:
               </p>
 
@@ -1331,7 +1331,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                   style={{
                     padding: '16px 20px',
                     borderColor: '#818cf8',
-                    background: 'rgba(30, 41, 59, 0.8)',
+                    background: 'var(--surface-raised)',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'flex-start',
@@ -1339,10 +1339,10 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                     flex: '1 1 220px'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#818cf8', fontWeight: 700 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary-cyan)', fontWeight: 700 }}>
                     <BookOpen size={18} /> Text Concept Explanation
                   </div>
-                  <span style={{ fontSize: '0.78rem', color: '#94a3b8', textAlign: 'left' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', textAlign: 'left' }}>
                     Detailed walkthrough breaking down your exact test pitfalls and explaining the correct logic.
                   </span>
                 </button>
@@ -1354,7 +1354,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                   style={{
                     padding: '16px 20px',
                     borderColor: '#a855f7',
-                    background: 'rgba(30, 41, 59, 0.8)',
+                    background: 'var(--surface-raised)',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'flex-start',
@@ -1362,10 +1362,10 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                     flex: '1 1 220px'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#c084fc', fontWeight: 700 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary-cyan)', fontWeight: 700 }}>
                     <Layers size={18} /> Interactive Flashcards Deck
                   </div>
-                  <span style={{ fontSize: '0.78rem', color: '#94a3b8', textAlign: 'left' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', textAlign: 'left' }}>
                     Bite-sized cards with formulas, worked examples, and pitfalls for rapid memory reinforcement.
                   </span>
                 </button>
@@ -1386,16 +1386,16 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
             <div style={{ marginBottom: '28px' }}>
               {reviewMode === 'text' ? (
                 <div className="glass-card mode-content-card" style={{ marginBottom: '20px' }}>
-                  <h4 style={{ fontSize: '1.2rem', color: '#818cf8', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h4 style={{ fontSize: '1.2rem', color: 'var(--primary-cyan)', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <BookOpen size={20} /> Targeted Concept Remediation
                   </h4>
-                  <div style={{ background: 'rgba(15, 23, 42, 0.75)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #818cf8' }}>
+                  <div style={{ background: 'var(--surface-raised)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #818cf8' }}>
                     <FormattedText content={reviewData.content} />
                   </div>
                 </div>
               ) : (
                 <div className="glass-card mode-content-card mode-content-card--flashcards" style={{ marginBottom: '20px' }}>
-                  <h4 style={{ fontSize: '1.2rem', color: '#c084fc', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h4 style={{ fontSize: '1.2rem', color: 'var(--primary-cyan)', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Layers size={20} /> Test Remediation Flashcards
                   </h4>
                   <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -1409,14 +1409,14 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                 className="glass-card remediation-card remediation-card--success"
                 style={{
                   padding: '22px',
-                  background: 'linear-gradient(145deg, rgba(30, 27, 75, 0.7), rgba(15, 23, 42, 0.9))',
+                  background: 'var(--accent-soft)',
                   border: '1px solid rgba(52, 211, 153, 0.35)'
                 }}
               >
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#34d399', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--accent-green)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Sparkles size={18} /> Are you ready for another quiz?
                 </h4>
-                <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginBottom: '16px' }}>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-sub)', marginBottom: '16px' }}>
                   Reinforce your newly strengthened understanding with the next diagnostic quiz round.
                 </p>
 
@@ -1424,7 +1424,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                   <button
                     className="btn-primary"
                     onClick={() => handleStartTest(quizData.topic, quizData.document_name, loopRound + 1)}
-                    style={{ background: 'linear-gradient(135deg, #10b981, #059669)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                    style={{ background: 'var(--accent-soft)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                   >
                     <Play size={16} /> Yes, Start Quiz Round {loopRound + 1}
                   </button>
@@ -1443,7 +1443,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
 
           {/* 3. Detailed Question-by-Question Review */}
           <div className="glass-card detailed-results-card">
-            <h4 style={{ fontSize: '1.15rem', color: '#f8fafc', marginBottom: '16px' }}>
+            <h4 style={{ fontSize: '1.15rem', color: 'var(--text-main)', marginBottom: '16px' }}>
               Detailed Question Review & Explanations ({submitResult.results.length} questions)
             </h4>
 
@@ -1454,7 +1454,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                 <div
                   key={idx}
                   style={{
-                    background: 'rgba(30, 41, 59, 0.6)',
+                    background: 'var(--surface-raised)',
                     padding: '16px 18px',
                     borderRadius: '12px',
                     marginBottom: '14px',
@@ -1468,23 +1468,23 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
 
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                       {isHesitant && (
-                        <span style={{ fontSize: '0.72rem', color: '#fbbf24', background: 'rgba(245, 158, 11, 0.15)', padding: '2px 6px', borderRadius: '4px' }}>
+                        <span style={{ fontSize: '.75rem', color: 'var(--accent-warning)', background: 'rgba(245, 158, 11, 0.15)', padding: '2px 6px', borderRadius: '4px' }}>
                           Slow Response
                         </span>
                       )}
-                      <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--text-sub)' }}>
                         ⏱ {formatSeconds(r.time_spent_seconds)}
                       </span>
                     </div>
                   </div>
 
-                  <p style={{ fontSize: '0.94rem', fontWeight: 600, color: '#f1f5f9', marginBottom: '10px' }}>
+                  <p style={{ fontSize: '0.94rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '10px' }}>
                     {r.question}
                   </p>
 
                   <div style={{ fontSize: '0.86rem', display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '10px' }}>
                     <div>
-                      <span style={{ color: '#94a3b8' }}>Your Answer: </span>
+                      <span style={{ color: 'var(--text-sub)' }}>Your Answer: </span>
                       <span style={{ color: isCorrect ? '#34d399' : '#f87171', fontWeight: 600 }}>
                         {r.user_answer || '(No answer provided)'}
                       </span>
@@ -1492,14 +1492,14 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
 
                     {!isCorrect && (
                       <div>
-                        <span style={{ color: '#94a3b8' }}>Correct Answer: </span>
-                        <span style={{ color: '#34d399', fontWeight: 600 }}>{r.correct_answer}</span>
+                        <span style={{ color: 'var(--text-sub)' }}>Correct Answer: </span>
+                        <span style={{ color: 'var(--accent-green)', fontWeight: 600 }}>{r.correct_answer}</span>
                       </div>
                     )}
                   </div>
 
                   {r.explanation && (
-                    <div style={{ fontSize: '0.82rem', color: '#cbd5e1', background: 'rgba(15, 23, 42, 0.5)', padding: '8px 12px', borderRadius: '8px' }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-sub)', background: 'var(--surface-raised)', padding: '8px 12px', borderRadius: '8px' }}>
                       <strong>Explanation: </strong> {r.explanation}
                     </div>
                   )}

@@ -100,7 +100,7 @@ export default function Admin({ account, onLogout }) {
 
       <main className="admin-main">
         <section className="admin-heading">
-          <div><span className="admin-eyebrow"><Activity size={14} /> Live local analytics</span><h1>Student progress command center</h1><p>Review learning activity, assessment performance, mastery signals, and evaluator walkthrough information across every student account.</p></div>
+          <div><span className="admin-eyebrow">Teacher workspace</span><h1>Student overview</h1><p>Review learning activity, assessment results, and students who may need support.</p></div>
           <button className="admin-refresh" onClick={() => loadOverview(true)} disabled={refreshing}><RefreshCw size={16} className={refreshing ? 'spin' : ''} /> {refreshing ? 'Refreshing…' : 'Refresh data'}</button>
         </section>
         {error && <div className="admin-error"><AlertTriangle size={18} /><span>{error}</span><button onClick={() => loadOverview()}>Try again</button></div>}

@@ -25,15 +25,12 @@ import {
 } from 'lucide-react';
 
 const THEMES = [
-  { id: 'nexus', name: 'Dark Nexus', description: 'Teal & Cyan dark', colors: ['#2dd4bf', '#60a5fa', '#07101d'] },
-  { id: 'light', name: 'Clean Light', description: 'Crisp bright & slate', colors: ['#ffffff', '#0d9488', '#38bdf8'] },
-  { id: 'ocean', name: 'Dark Ocean', description: 'Aqua and cobalt', colors: ['#22d3ee', '#3b82f6', '#061525'] },
-  { id: 'violet', name: 'Dark Violet', description: 'Purple and orchid', colors: ['#a78bfa', '#e879f9', '#110d22'] },
-  { id: 'ember', name: 'Dark Ember', description: 'Amber and coral', colors: ['#f59e0b', '#fb7185', '#1a0e12'] },
+  { id: 'nexus', name: 'Dark', description: 'Slate surfaces', colors: ['#151a21', '#1d242d', '#b3c4e7'] },
+  { id: 'light', name: 'Light', description: 'Bright surfaces', colors: ['#ffffff', '#f5f7fa', '#385a97'] },
 ];
 
 const renderBadgeIcon = (iconName, unlocked) => {
-  const color = unlocked ? '#ffffff' : '#64748b';
+  const color = unlocked ? '#ffffff' : 'var(--text-muted)';
   switch (iconName) {
     case 'Sparkles': return <Sparkles size={20} color={color} />;
     case 'Flame': return <Flame size={20} color={unlocked ? '#ffedd5' : color} />;
@@ -54,7 +51,7 @@ const getTierColor = (tier) => {
     case 'gold':
       return { border: 'rgba(245, 158, 11, 0.45)', bg: 'rgba(245, 158, 11, 0.12)', text: '#fbbf24', glow: 'rgba(245, 158, 11, 0.3)' };
     case 'silver':
-      return { border: 'rgba(148, 163, 184, 0.45)', bg: 'rgba(148, 163, 184, 0.12)', text: '#e2e8f0', glow: 'rgba(148, 163, 184, 0.25)' };
+      return { border: 'rgba(148, 163, 184, 0.45)', bg: 'rgba(148, 163, 184, 0.12)', text: 'var(--text-main)', glow: 'rgba(148, 163, 184, 0.25)' };
     case 'bronze':
     default:
       return { border: 'rgba(217, 119, 6, 0.45)', bg: 'rgba(217, 119, 6, 0.12)', text: '#f59e0b', glow: 'rgba(217, 119, 6, 0.25)' };
@@ -226,7 +223,7 @@ export default function ProfileModal({
         className="profile-modal-card"
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: 'linear-gradient(135deg, #0d1829 0%, #0f223a 100%)',
+          background: 'var(--accent-soft)',
           border: '1px solid rgba(45, 212, 191, 0.25)',
           boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 30px rgba(45, 212, 191, 0.1)',
           borderRadius: '16px',
@@ -234,7 +231,7 @@ export default function ProfileModal({
           maxWidth: activeTab === 'rewards' ? '680px' : '580px',
           maxHeight: '90vh',
           overflowY: 'auto',
-          color: '#e2e8f0',
+          color: 'var(--text-main)',
           padding: '28px',
           position: 'relative',
           transition: 'max-width 0.25s ease'
@@ -249,7 +246,7 @@ export default function ProfileModal({
             right: '20px',
             background: 'rgba(255, 255, 255, 0.06)',
             border: 'none',
-            color: '#94a3b8',
+            color: 'var(--text-sub)',
             borderRadius: '8px',
             padding: '6px',
             cursor: 'pointer',
@@ -269,27 +266,23 @@ export default function ProfileModal({
             width: '46px',
             height: '46px',
             borderRadius: '12px',
-            background: activeTab === 'rewards'
-              ? 'linear-gradient(135deg, #f97316, #ea580c)'
-              : 'linear-gradient(135deg, #14b8a6, #0284c7)',
+            background: 'var(--accent-soft)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: activeTab === 'rewards'
-              ? '0 8px 18px rgba(249, 115, 22, 0.3)'
-              : '0 8px 16px rgba(20, 184, 166, 0.25)'
+            color: 'var(--primary-cyan)'
           }}>
             {activeTab === 'rewards' ? (
-              <Trophy size={24} color="#ffffff" />
+              <Trophy size={24} />
             ) : (
-              <User size={24} color="#ffffff" />
+              <User size={24} />
             )}
           </div>
           <div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: '#f8fafc' }}>
-              {activeTab === 'rewards' ? 'Student Streaks & Rewards' : 'Student Profile & Habits'}
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
+              {activeTab === 'rewards' ? 'Study milestones' : 'Profile & preferences'}
             </h2>
-            <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8' }}>
+            <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-sub)' }}>
               {activeTab === 'rewards'
                 ? 'Your daily study streak, XP level, and unlocked milestone badges'
                 : 'Configure your academic details and mindful study habits'}
@@ -313,7 +306,7 @@ export default function ProfileModal({
               borderRadius: '8px',
               border: activeTab === 'profile' ? '1px solid rgba(45, 212, 191, 0.3)' : '1px solid transparent',
               background: activeTab === 'profile' ? 'rgba(45, 212, 191, 0.12)' : 'transparent',
-              color: activeTab === 'profile' ? '#5eead4' : '#94a3b8',
+              color: activeTab === 'profile' ? '#5eead4' : 'var(--text-sub)',
               fontWeight: 650,
               fontSize: '0.84rem',
               cursor: 'pointer',
@@ -333,7 +326,7 @@ export default function ProfileModal({
               borderRadius: '8px',
               border: activeTab === 'rewards' ? '1px solid rgba(249, 115, 22, 0.4)' : '1px solid transparent',
               background: activeTab === 'rewards' ? 'rgba(249, 115, 22, 0.15)' : 'transparent',
-              color: activeTab === 'rewards' ? '#fb923c' : '#94a3b8',
+              color: activeTab === 'rewards' ? '#fb923c' : 'var(--text-sub)',
               fontWeight: 650,
               fontSize: '0.84rem',
               cursor: 'pointer',
@@ -347,8 +340,8 @@ export default function ProfileModal({
             Streaks & Badges
             <span style={{
               background: streaks.current_streak > 0 ? 'rgba(249, 115, 22, 0.25)' : 'rgba(255, 255, 255, 0.08)',
-              color: streaks.current_streak > 0 ? '#fb923c' : '#94a3b8',
-              fontSize: '0.7rem',
+              color: streaks.current_streak > 0 ? '#fb923c' : 'var(--text-sub)',
+              fontSize: '.75rem',
               padding: '1px 6px',
               borderRadius: '999px',
               fontWeight: 700
@@ -368,7 +361,7 @@ export default function ProfileModal({
             borderRadius: '8px',
             background: 'rgba(239, 68, 68, 0.15)',
             border: '1px solid rgba(239, 68, 68, 0.3)',
-            color: '#fca5a5',
+            color: 'var(--accent-red)',
             fontSize: '0.85rem'
           }}>
             <AlertCircle size={16} />
@@ -386,7 +379,7 @@ export default function ProfileModal({
             borderRadius: '8px',
             background: 'rgba(16, 185, 129, 0.15)',
             border: '1px solid rgba(16, 185, 129, 0.3)',
-            color: '#6ee7b7',
+            color: 'var(--accent-green)',
             fontSize: '0.85rem'
           }}>
             <Sparkles size={16} />
@@ -399,7 +392,7 @@ export default function ProfileModal({
           <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
             {/* Academic Info Section */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.5)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
               borderRadius: '12px',
               padding: '16px',
@@ -407,13 +400,13 @@ export default function ProfileModal({
               flexDirection: 'column',
               gap: '14px'
             }}>
-              <div style={{ fontSize: '0.9rem', fontWeight: 650, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '0.9rem', fontWeight: 650, color: 'var(--primary-cyan)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <GraduationCap size={16} /> Academic Profile
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-sub)', marginBottom: '4px' }}>
                     Full Name *
                   </label>
                   <input
@@ -426,16 +419,16 @@ export default function ProfileModal({
                       width: '100%',
                       padding: '8px 12px',
                       borderRadius: '8px',
-                      background: 'rgba(30, 41, 59, 0.8)',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.88rem'
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-sub)', marginBottom: '4px' }}>
                     Email (for Alerts)
                   </label>
                   <input
@@ -447,9 +440,9 @@ export default function ProfileModal({
                       width: '100%',
                       padding: '8px 12px',
                       borderRadius: '8px',
-                      background: 'rgba(30, 41, 59, 0.8)',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.88rem'
                     }}
                   />
@@ -458,7 +451,7 @@ export default function ProfileModal({
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-sub)', marginBottom: '4px' }}>
                     Level
                   </label>
                   <select
@@ -468,9 +461,9 @@ export default function ProfileModal({
                       width: '100%',
                       padding: '8px 10px',
                       borderRadius: '8px',
-                      background: '#1e293b',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.85rem'
                     }}
                   >
@@ -481,7 +474,7 @@ export default function ProfileModal({
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-sub)', marginBottom: '4px' }}>
                     Course / Major
                   </label>
                   <input
@@ -493,16 +486,16 @@ export default function ProfileModal({
                       width: '100%',
                       padding: '8px 10px',
                       borderRadius: '8px',
-                      background: 'rgba(30, 41, 59, 0.8)',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.85rem'
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-sub)', marginBottom: '4px' }}>
                     Year of Study
                   </label>
                   <input
@@ -514,9 +507,9 @@ export default function ProfileModal({
                       width: '100%',
                       padding: '8px 10px',
                       borderRadius: '8px',
-                      background: 'rgba(30, 41, 59, 0.8)',
+                      background: 'var(--surface-raised)',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#f8fafc',
+                      color: 'var(--text-main)',
                       fontSize: '0.85rem'
                     }}
                   />
@@ -526,7 +519,7 @@ export default function ProfileModal({
 
             {/* Learning Goal Section */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.5)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(45, 212, 191, 0.2)',
               borderRadius: '12px',
               padding: '16px',
@@ -534,7 +527,7 @@ export default function ProfileModal({
               flexDirection: 'column',
               gap: '10px'
             }}>
-              <label style={{ fontSize: '0.88rem', fontWeight: 650, color: '#2dd4bf', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <label style={{ fontSize: '0.88rem', fontWeight: 650, color: 'var(--primary-cyan)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Sparkles size={16} /> Target Learning Goal
               </label>
               <textarea
@@ -546,9 +539,9 @@ export default function ProfileModal({
                   width: '100%',
                   padding: '8px 12px',
                   borderRadius: '8px',
-                  background: 'rgba(30, 41, 59, 0.8)',
+                  background: 'var(--surface-raised)',
                   border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#f8fafc',
+                  color: 'var(--text-main)',
                   fontSize: '0.85rem',
                   resize: 'none'
                 }}
@@ -557,7 +550,7 @@ export default function ProfileModal({
 
             {/* Theme Selection */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.5)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
               borderRadius: '12px',
               padding: '16px',
@@ -565,7 +558,7 @@ export default function ProfileModal({
               flexDirection: 'column',
               gap: '12px'
             }}>
-              <div style={{ fontSize: '0.9rem', fontWeight: 650, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '0.9rem', fontWeight: 650, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Palette size={16} /> Workspace Theme
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(95px, 1fr))', gap: '10px' }}>
@@ -579,7 +572,7 @@ export default function ProfileModal({
                       style={{
                         padding: '10px',
                         borderRadius: '10px',
-                        background: isSelected ? 'rgba(45, 212, 191, 0.15)' : 'rgba(30, 41, 59, 0.5)',
+                        background: isSelected ? 'rgba(45, 212, 191, 0.15)' : 'var(--surface-raised)',
                         border: isSelected ? '2px solid #2dd4bf' : '1px solid rgba(255, 255, 255, 0.08)',
                         cursor: 'pointer',
                         display: 'flex',
@@ -594,7 +587,7 @@ export default function ProfileModal({
                           <div key={i} style={{ width: '12px', height: '12px', borderRadius: '50%', background: c }} />
                         ))}
                       </div>
-                      <span style={{ fontSize: '0.78rem', fontWeight: 600, color: isSelected ? '#5eead4' : '#cbd5e1' }}>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 600, color: isSelected ? '#5eead4' : 'var(--text-sub)' }}>
                         {theme.name}
                       </span>
                     </button>
@@ -605,7 +598,7 @@ export default function ProfileModal({
 
             {/* Mindful Habits: Pomodoro & Hydration */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.5)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
               borderRadius: '12px',
               padding: '16px',
@@ -613,13 +606,13 @@ export default function ProfileModal({
               flexDirection: 'column',
               gap: '14px'
             }}>
-              <div style={{ fontSize: '0.9rem', fontWeight: 650, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '0.9rem', fontWeight: 650, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Clock size={16} /> Mindful Study Rhythm
               </div>
 
               {/* Pomodoro */}
               <div style={{
-                background: 'rgba(30, 41, 59, 0.4)',
+                background: 'var(--surface-raised)',
                 border: '1px solid rgba(255, 255, 255, 0.06)',
                 borderRadius: '8px',
                 padding: '12px'
@@ -629,7 +622,7 @@ export default function ProfileModal({
                     <Clock size={16} color="#fbbf24" />
                     <div>
                       <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>Pomodoro Study Cycles</div>
-                      <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Mascot suggests breaks after deep work</div>
+                      <div style={{ fontSize: '.75rem', color: 'var(--text-sub)' }}>Mascot suggests breaks after deep work</div>
                     </div>
                   </div>
                   <input
@@ -643,7 +636,7 @@ export default function ProfileModal({
                 {formData.pomodoro.enabled && (
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '3px' }}>
+                      <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-sub)', marginBottom: '3px' }}>
                         Study Time (mins)
                       </label>
                       <input
@@ -656,15 +649,15 @@ export default function ProfileModal({
                           width: '100%',
                           padding: '6px 10px',
                           borderRadius: '6px',
-                          background: '#0f172a',
+                          background: 'var(--bg)',
                           border: '1px solid rgba(255, 255, 255, 0.1)',
-                          color: '#f8fafc',
+                          color: 'var(--text-main)',
                           fontSize: '0.85rem'
                         }}
                       />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '3px' }}>
+                      <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-sub)', marginBottom: '3px' }}>
                         Break Time (mins)
                       </label>
                       <input
@@ -677,9 +670,9 @@ export default function ProfileModal({
                           width: '100%',
                           padding: '6px 10px',
                           borderRadius: '6px',
-                          background: '#0f172a',
+                          background: 'var(--bg)',
                           border: '1px solid rgba(255, 255, 255, 0.1)',
-                          color: '#f8fafc',
+                          color: 'var(--text-main)',
                           fontSize: '0.85rem'
                         }}
                       />
@@ -690,7 +683,7 @@ export default function ProfileModal({
 
               {/* Hydration */}
               <div style={{
-                background: 'rgba(30, 41, 59, 0.4)',
+                background: 'var(--surface-raised)',
                 border: '1px solid rgba(255, 255, 255, 0.06)',
                 borderRadius: '8px',
                 padding: '12px'
@@ -700,7 +693,7 @@ export default function ProfileModal({
                     <Droplets size={16} color="#38bdf8" />
                     <div>
                       <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>Hydration Reminders</div>
-                      <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Gentle reminders to drink water</div>
+                      <div style={{ fontSize: '.75rem', color: 'var(--text-sub)' }}>Gentle reminders to drink water</div>
                     </div>
                   </div>
                   <input
@@ -713,7 +706,7 @@ export default function ProfileModal({
 
                 {formData.hydration.enabled && (
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '3px' }}>
+                    <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-sub)', marginBottom: '3px' }}>
                       Reminder Every (mins)
                     </label>
                     <input
@@ -726,9 +719,9 @@ export default function ProfileModal({
                         width: '100%',
                         padding: '6px 10px',
                         borderRadius: '6px',
-                        background: '#0f172a',
+                        background: 'var(--bg)',
                         border: '1px solid rgba(255, 255, 255, 0.1)',
-                        color: '#f8fafc',
+                        color: 'var(--text-main)',
                         fontSize: '0.85rem'
                       }}
                     />
@@ -746,7 +739,7 @@ export default function ProfileModal({
                   borderRadius: '8px',
                   background: 'rgba(255, 255, 255, 0.08)',
                   border: 'none',
-                  color: '#cbd5e1',
+                  color: 'var(--text-sub)',
                   fontSize: '0.85rem',
                   cursor: 'pointer'
                 }}
@@ -758,9 +751,9 @@ export default function ProfileModal({
                 style={{
                   padding: '8px 20px',
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #0d9488, #0284c7)',
+                  background: 'var(--accent-soft)',
                   border: 'none',
-                  color: '#ffffff',
+                  color: 'var(--text-main)',
                   fontWeight: 600,
                   fontSize: '0.88rem',
                   cursor: 'pointer',
@@ -781,7 +774,7 @@ export default function ProfileModal({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {/* 1. Daily Study Streak Banner */}
             <div style={{
-              background: 'radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.18) 0%, rgba(15, 27, 44, 0.95) 80%)',
+              background: 'var(--accent-soft)',
               border: '1px solid rgba(249, 115, 22, 0.35)',
               borderRadius: '14px',
               padding: '20px',
@@ -795,33 +788,33 @@ export default function ProfileModal({
                     width: '56px',
                     height: '56px',
                     borderRadius: '16px',
-                    background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+                    background: 'var(--accent-soft)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     boxShadow: '0 8px 20px rgba(249, 115, 22, 0.4)',
-                    color: '#ffffff'
+                    color: 'var(--text-main)'
                   }}>
                     <Flame size={32} fill="#ffffff" />
                   </div>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1 }}>
+                      <span style={{ fontSize: '1.8rem', fontWeight: 650, color: 'var(--text-main)', lineHeight: 1 }}>
                         {streaks.current_streak}
                       </span>
-                      <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#fb923c' }}>
+                      <span style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--accent-warning)' }}>
                         {streaks.current_streak === 1 ? 'Day Streak' : 'Days Streak'}
                       </span>
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-sub)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <span>Record: <strong>{streaks.best_streak} days</strong></span>
                       <span>•</span>
                       {streaks.today_studied ? (
-                        <span style={{ color: '#34d399', display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 650 }}>
+                        <span style={{ color: 'var(--accent-green)', display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 650 }}>
                           <CheckCircle2 size={13} /> Completed today
                         </span>
                       ) : (
-                        <span style={{ color: '#fbbf24', display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 650 }}>
+                        <span style={{ color: 'var(--accent-warning)', display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 650 }}>
                           <Clock size={13} /> Active today
                         </span>
                       )}
@@ -830,12 +823,12 @@ export default function ProfileModal({
                 </div>
 
                 <div style={{
-                  background: 'rgba(15, 23, 42, 0.7)',
+                  background: 'var(--surface-raised)',
                   border: '1px solid rgba(255, 255, 255, 0.08)',
                   padding: '8px 14px',
                   borderRadius: '10px',
                   fontSize: '0.78rem',
-                  color: '#cbd5e1',
+                  color: 'var(--text-sub)',
                   maxWidth: '260px'
                 }}>
                   {streaks.streak_message}
@@ -845,7 +838,7 @@ export default function ProfileModal({
 
             {/* 2. Level & XP Progress Card */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.6)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(168, 85, 247, 0.25)',
               borderRadius: '14px',
               padding: '18px 20px',
@@ -857,18 +850,18 @@ export default function ProfileModal({
                     padding: '4px 10px',
                     borderRadius: '8px',
                     background: 'rgba(168, 85, 247, 0.2)',
-                    color: '#c084fc',
+                    color: 'var(--primary-cyan)',
                     fontWeight: 750,
                     fontSize: '0.84rem',
                     border: '1px solid rgba(168, 85, 247, 0.35)'
                   }}>
                     Level {rewards.level}
                   </div>
-                  <strong style={{ fontSize: '0.98rem', color: '#f8fafc' }}>
+                  <strong style={{ fontSize: '0.98rem', color: 'var(--text-main)' }}>
                     {rewards.level_title}
                   </strong>
                 </div>
-                <div style={{ fontSize: '0.82rem', color: '#cbd5e1', fontWeight: 600 }}>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-sub)', fontWeight: 600 }}>
                   <span style={{ color: '#a855f7', fontWeight: 750 }}>{rewards.xp}</span> Total XP
                 </div>
               </div>
@@ -884,13 +877,13 @@ export default function ProfileModal({
                 <div style={{
                   height: '100%',
                   width: `${Math.min(100, Math.round((rewards.xp_in_level / rewards.next_level_xp) * 100))}%`,
-                  background: 'linear-gradient(90deg, #a855f7, #ec4899)',
+                  background: 'var(--accent-soft)',
                   borderRadius: 'inherit',
                   transition: 'width 0.4s ease'
                 }} />
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#94a3b8' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '.75rem', color: 'var(--text-sub)' }}>
                 <span>{rewards.xp_in_level} / {rewards.next_level_xp} XP to Level {rewards.level + 1}</span>
                 <span>{rewards.next_level_xp - rewards.xp_in_level} XP needed</span>
               </div>
@@ -899,19 +892,19 @@ export default function ProfileModal({
             {/* 3. Milestone Badges Showcase */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Award size={18} color="#f59e0b" />
                   Milestone Badges
                 </div>
                 <div style={{
                   fontSize: '0.78rem',
                   fontWeight: 650,
-                  color: '#94a3b8',
+                  color: 'var(--text-sub)',
                   background: 'rgba(255, 255, 255, 0.05)',
                   padding: '3px 10px',
                   borderRadius: '999px'
                 }}>
-                  Unlocked: <span style={{ color: '#2dd4bf' }}>{rewards.unlocked_count}</span> / {rewards.total_badges}
+                  Unlocked: <span style={{ color: 'var(--primary-cyan)' }}>{rewards.unlocked_count}</span> / {rewards.total_badges}
                 </div>
               </div>
 
@@ -930,8 +923,8 @@ export default function ProfileModal({
                       key={badge.id}
                       style={{
                         background: isUnlocked
-                          ? 'linear-gradient(145deg, rgba(15, 27, 44, 0.85) 0%, rgba(20, 38, 62, 0.95) 100%)'
-                          : 'rgba(15, 23, 42, 0.4)',
+                          ? 'linear-gradient(145deg, var(--surface-raised) 0%, rgba(20, 38, 62, 0.95) 100%)'
+                          : 'var(--surface-raised)',
                         border: isUnlocked
                           ? `1px solid ${tierStyle.border}`
                           : '1px solid rgba(255, 255, 255, 0.06)',
@@ -954,7 +947,7 @@ export default function ProfileModal({
                           borderRadius: '10px',
                           background: isUnlocked
                             ? 'linear-gradient(135deg, #0f766e 0%, #0369a1 100%)'
-                            : 'rgba(30, 41, 59, 0.6)',
+                            : 'var(--surface-raised)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -966,11 +959,11 @@ export default function ProfileModal({
 
                         <div style={{ flex: 1 }}>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-                            <strong style={{ fontSize: '0.86rem', color: isUnlocked ? '#f8fafc' : '#94a3b8' }}>
+                            <strong style={{ fontSize: '0.86rem', color: isUnlocked ? 'var(--text-main)' : 'var(--text-sub)' }}>
                               {badge.title}
                             </strong>
                             <span style={{
-                              fontSize: '0.62rem',
+                              fontSize: '.75rem',
                               fontWeight: 700,
                               textTransform: 'uppercase',
                               color: tierStyle.text,
@@ -982,7 +975,7 @@ export default function ProfileModal({
                               {badge.tier}
                             </span>
                           </div>
-                          <p style={{ margin: '4px 0 0', fontSize: '0.74rem', color: '#94a3b8', lineHeight: 1.4 }}>
+                          <p style={{ margin: '4px 0 0', fontSize: '.75rem', color: 'var(--text-sub)', lineHeight: 1.4 }}>
                             {badge.description}
                           </p>
                         </div>
@@ -990,19 +983,19 @@ export default function ProfileModal({
 
                       {/* Badge Progress Track */}
                       <div style={{ marginTop: '4px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', marginBottom: '4px' }}>
-                          <span style={{ color: isUnlocked ? '#34d399' : '#64748b', fontWeight: 650, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '.75rem', marginBottom: '4px' }}>
+                          <span style={{ color: isUnlocked ? '#34d399' : 'var(--text-muted)', fontWeight: 650, display: 'flex', alignItems: 'center', gap: '4px' }}>
                             {isUnlocked ? (
                               <>
                                 <CheckCircle2 size={12} color="#34d399" /> Unlocked
                               </>
                             ) : (
                               <>
-                                <Lock size={11} color="#64748b" /> In Progress
+                                <Lock size={11} color="var(--text-muted)" /> In Progress
                               </>
                             )}
                           </span>
-                          <span style={{ color: '#94a3b8', fontWeight: 600 }}>
+                          <span style={{ color: 'var(--text-sub)', fontWeight: 600 }}>
                             {badge.progress} / {badge.target}
                           </span>
                         </div>
@@ -1017,7 +1010,7 @@ export default function ProfileModal({
                             width: `${badge.percent}%`,
                             background: isUnlocked
                               ? 'linear-gradient(90deg, #10b981, #2dd4bf)'
-                              : 'linear-gradient(90deg, #475569, #64748b)',
+                              : 'linear-gradient(90deg, var(--text-muted), var(--text-muted))',
                             borderRadius: 'inherit'
                           }} />
                         </div>
@@ -1036,9 +1029,9 @@ export default function ProfileModal({
                 style={{
                   padding: '8px 22px',
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #0d9488, #0284c7)',
+                  background: 'var(--accent-soft)',
                   border: 'none',
-                  color: '#ffffff',
+                  color: 'var(--text-main)',
                   fontWeight: 650,
                   fontSize: '0.86rem',
                   cursor: 'pointer',

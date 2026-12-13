@@ -294,8 +294,8 @@ export default function Progress({ studentId, studentProfile, setMode }) {
   if (loading && !data) {
     return (
       <div className="page-shell" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-        <div style={{ textAlign: 'center', color: '#94a3b8' }}>
-          <RefreshCw size={32} style={{ animation: 'spin 1.5s linear infinite', color: '#2dd4bf', marginBottom: '12px' }} />
+        <div style={{ textAlign: 'center', color: 'var(--text-sub)' }}>
+          <RefreshCw size={32} style={{ animation: 'spin 1.5s linear infinite', color: 'var(--primary-cyan)', marginBottom: '12px' }} />
           <p style={{ fontSize: '1rem', fontWeight: 600 }}>Loading saved progress report...</p>
         </div>
       </div>
@@ -320,20 +320,20 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               width: '38px',
               height: '38px',
               borderRadius: '10px',
-              background: 'linear-gradient(135deg, #0d9488, #3b82f6)',
+              background: 'var(--accent-soft)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#fff'
+              color: 'var(--text-main)'
             }}>
               <TrendingUp size={22} />
             </div>
-            <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#f8fafc' }}>
-              Progress & Mastery Intelligence
+            <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 650, color: 'var(--text-main)' }}>
+              Progress
             </h1>
           </div>
-          <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.9rem' }}>
-            Multi-topic analytics, test progression curves, diagnostic insights, and scheduled study agenda for <strong style={{ color: '#5eead4' }}>{studentProfile?.name || 'your account'}</strong>
+          <p style={{ margin: 0, color: 'var(--text-sub)', fontSize: '0.9rem' }}>
+            Review assessment results, topics to revisit, and upcoming study sessions.
           </p>
         </div>
 
@@ -341,11 +341,12 @@ export default function Progress({ studentId, studentProfile, setMode }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <LanguageSelector compact value={outputLanguage} onChange={changeOutputLanguage} />
           {hasReport && createdAt && (
-            <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
-              Report: <strong style={{ color: '#94a3b8' }}>{createdAt}</strong>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              Report: <strong style={{ color: 'var(--text-sub)' }}>{createdAt}</strong>
             </span>
           )}
           <button
+            className="btn-primary"
             onClick={() => handleGenerateLatestReport()}
             disabled={generating}
             style={{
@@ -354,9 +355,9 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               gap: '8px',
               padding: '10px 20px',
               borderRadius: '10px',
-              background: 'linear-gradient(135deg, #0d9488, #0284c7)',
+              background: 'var(--accent-soft)',
               border: 'none',
-              color: '#ffffff',
+              color: 'var(--text-main)',
               fontSize: '0.88rem',
               fontWeight: 700,
               cursor: generating ? 'wait' : 'pointer',
@@ -367,12 +368,12 @@ export default function Progress({ studentId, studentProfile, setMode }) {
             {generating ? (
               <>
                 <RefreshCw size={16} style={{ animation: 'spin 1.5s linear infinite' }} />
-                <span>Synthesizing Report...</span>
+                <span>Preparing report...</span>
               </>
             ) : (
               <>
                 <Zap size={16} color="#fbbf24" fill="#fbbf24" />
-                <span>Generate Latest Report</span>
+                <span>Update report</span>
               </>
             )}
           </button>
@@ -390,7 +391,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
           borderRadius: '8px',
           background: 'rgba(16, 185, 129, 0.15)',
           border: '1px solid rgba(16, 185, 129, 0.35)',
-          color: '#6ee7b7',
+          color: 'var(--accent-green)',
           fontSize: '0.88rem',
           fontWeight: 600
         }}>
@@ -410,7 +411,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
           borderRadius: '8px',
           background: 'rgba(239, 68, 68, 0.15)',
           border: '1px solid rgba(239, 68, 68, 0.35)',
-          color: '#fca5a5',
+          color: 'var(--accent-red)',
           fontSize: '0.88rem'
         }}>
           <AlertCircle size={16} />
@@ -421,7 +422,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
       {/* Generating Progress State */}
       {generating && (
         <div style={{
-          background: 'rgba(15, 23, 42, 0.8)',
+          background: 'var(--surface-raised)',
           border: '1px solid rgba(45, 212, 191, 0.35)',
           borderRadius: '16px',
           padding: '30px',
@@ -430,10 +431,10 @@ export default function Progress({ studentId, studentProfile, setMode }) {
           animation: 'pulseGlow 2s infinite ease-in-out'
         }}>
           <Sparkles size={28} color="#2dd4bf" style={{ marginBottom: '10px', animation: 'spin 3s linear infinite' }} />
-          <h3 style={{ margin: '0 0 6px 0', fontSize: '1.1rem', color: '#f8fafc', fontWeight: 700 }}>
+          <h3 style={{ margin: '0 0 6px 0', fontSize: '1.1rem', color: 'var(--text-main)', fontWeight: 700 }}>
             Synthesizing Latest Learning & Test Patterns
           </h3>
-          <p style={{ margin: 0, fontSize: '0.88rem', color: '#5eead4', fontWeight: 600 }}>
+          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--primary-cyan)', fontWeight: 600 }}>
             {stages[generatingStage]}
           </p>
         </div>
@@ -442,7 +443,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
       {/* Empty State: Prompt to generate report */}
       {!hasReport && !generating ? (
         <div style={{
-          background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(13, 27, 44, 0.95) 100%)',
+          background: 'var(--accent-soft)',
           border: '1px solid rgba(45, 212, 191, 0.25)',
           borderRadius: '16px',
           padding: '60px 24px',
@@ -457,7 +458,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
             width: '64px',
             height: '64px',
             borderRadius: '20px',
-            background: 'linear-gradient(135deg, #0d9488, #0284c7)',
+            background: 'var(--accent-soft)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -467,10 +468,10 @@ export default function Progress({ studentId, studentProfile, setMode }) {
           </div>
 
           <div style={{ maxWidth: '520px' }}>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 8px 0' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 8px 0' }}>
               Generate Your Cognitive Progress Report
             </h2>
-            <p style={{ fontSize: '0.9rem', color: '#94a3b8', lineHeight: 1.6, margin: 0 }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-sub)', lineHeight: 1.6, margin: 0 }}>
               Nexora analyzes all your Learn chat conversations, flashcard drill sessions, test scores, and hesitation patterns on demand to synthesize a high-value diagnostic report.
             </p>
           </div>
@@ -483,9 +484,9 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               gap: '10px',
               padding: '12px 28px',
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, #0d9488, #0284c7)',
+              background: 'var(--accent-soft)',
               border: 'none',
-              color: '#ffffff',
+              color: 'var(--text-main)',
               fontSize: '1rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -509,7 +510,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
           }}>
             {/* Concepts Studied */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.7)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(45, 212, 191, 0.25)',
               borderRadius: '14px',
               padding: '16px',
@@ -518,18 +519,18 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               gap: '6px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.78rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Concepts Studied</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Concepts Studied</span>
                 <BookOpen size={16} color="#2dd4bf" />
               </div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+              <div style={{ fontSize: '1.8rem', fontWeight: 650, color: 'var(--text-main)' }}>
                 {metrics.total_topics || topicReports.length}
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#5eead4' }}>Active syllabus modules</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--primary-cyan)' }}>Active syllabus modules</span>
             </div>
 
             {/* Subconcepts Mastered */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.7)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(16, 185, 129, 0.25)',
               borderRadius: '14px',
               padding: '16px',
@@ -538,18 +539,18 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               gap: '6px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.78rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Mastered Topics</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Mastered Topics</span>
                 <CheckCircle2 size={16} color="#10b981" />
               </div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#34d399' }}>
+              <div style={{ fontSize: '1.8rem', fontWeight: 650, color: 'var(--accent-green)' }}>
                 {metrics.mastered_topics || 0}
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#6ee7b7' }}>High recall certainty</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--accent-green)' }}>High recall certainty</span>
             </div>
 
             {/* Revisions Completed */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.7)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(56, 189, 248, 0.25)',
               borderRadius: '14px',
               padding: '16px',
@@ -558,10 +559,10 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               gap: '6px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.78rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Revisions Completed</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Revisions Completed</span>
                 <RefreshCw size={16} color="#38bdf8" />
               </div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#38bdf8' }}>
+              <div style={{ fontSize: '1.8rem', fontWeight: 650, color: 'var(--primary-cyan)' }}>
                 {metrics.total_revisions || 0}
               </div>
               <span style={{ fontSize: '0.75rem', color: '#7dd3fc' }}>Flashcards & drills</span>
@@ -569,7 +570,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
 
             {/* Tests Taken */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.7)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(168, 85, 247, 0.25)',
               borderRadius: '14px',
               padding: '16px',
@@ -578,10 +579,10 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               gap: '6px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.78rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Tests Taken</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Tests Taken</span>
                 <GraduationCap size={16} color="#c084fc" />
               </div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#c084fc' }}>
+              <div style={{ fontSize: '1.8rem', fontWeight: 650, color: 'var(--primary-cyan)' }}>
                 {metrics.total_tests || 0}
               </div>
               <span style={{ fontSize: '0.75rem', color: '#d8b4fe' }}>Diagnostic tests recorded</span>
@@ -589,7 +590,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
 
             {/* Average Test Score */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.7)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(251, 191, 36, 0.25)',
               borderRadius: '14px',
               padding: '16px',
@@ -598,10 +599,10 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               gap: '6px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.78rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Average Test Score</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Average Test Score</span>
                 <Award size={16} color="#fbbf24" />
               </div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#fbbf24' }}>
+              <div style={{ fontSize: '1.8rem', fontWeight: 650, color: 'var(--accent-warning)' }}>
                 {metrics.average_test_accuracy !== undefined ? `${metrics.average_test_accuracy}%` : 'N/A'}
               </div>
               <span style={{ fontSize: '0.75rem', color: '#fde68a' }}>Overall test accuracy</span>
@@ -612,7 +613,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
           <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '20px', marginBottom: '26px' }}>
             {/* Visual Charts Container */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.65)',
+              background: 'var(--surface-raised)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
               borderRadius: '16px',
               padding: '20px',
@@ -621,10 +622,10 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               gap: '16px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <BarChart3 size={18} color="#2dd4bf" /> Test Score Progression Over Time
                 </h3>
-                <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{testHistory.length} assessments</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-sub)' }}>{testHistory.length} assessments</span>
               </div>
 
               {testHistory.length === 0 ? (
@@ -634,9 +635,9 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: 'rgba(15, 23, 42, 0.4)',
+                  background: 'var(--surface-raised)',
                   borderRadius: '10px',
-                  color: '#64748b',
+                  color: 'var(--text-muted)',
                   fontSize: '0.85rem'
                 }}>
                   <span>No tests recorded in this report.</span>
@@ -646,7 +647,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                       marginTop: '8px',
                       background: 'rgba(45, 212, 191, 0.15)',
                       border: '1px solid rgba(45, 212, 191, 0.3)',
-                      color: '#5eead4',
+                      color: 'var(--primary-cyan)',
                       padding: '4px 12px',
                       borderRadius: '6px',
                       cursor: 'pointer',
@@ -663,16 +664,16 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: 'rgba(15, 23, 42, 0.4)',
+                  background: 'var(--surface-raised)',
                   borderRadius: '10px',
-                  color: '#94a3b8',
+                  color: 'var(--text-sub)',
                   fontSize: '0.88rem'
                 }}>
-                  <span style={{ color: '#fbbf24', fontSize: '1.4rem', fontWeight: 700 }}>
+                  <span style={{ color: 'var(--accent-warning)', fontSize: '1.4rem', fontWeight: 700 }}>
                     {testHistory[0].score_pct}%
                   </span>
                   <span>First score recorded in <strong>{testHistory[0].topic}</strong></span>
-                  <small style={{ color: '#64748b', marginTop: '4px' }}>Complete more tests to view dynamic score progression</small>
+                  <small style={{ color: 'var(--text-muted)', marginTop: '4px' }}>Complete more tests to view dynamic score progression</small>
                 </div>
               ) : (
                 <div style={{ width: '100%', overflowX: 'auto' }}>
@@ -690,7 +691,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                       return (
                         <g key={val}>
                           <line x1={paddingX} y1={y} x2={chartWidth - paddingX} y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
-                          <text x={paddingX - 8} y={y + 3} fill="#64748b" fontSize="9" textAnchor="end">{val}%</text>
+                          <text x={paddingX - 8} y={y + 3} fill="var(--text-muted)" fontSize="9" textAnchor="end">{val}%</text>
                         </g>
                       );
                     })}
@@ -704,11 +705,11 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                     {/* Data Points */}
                     {points.map((p, idx) => (
                       <g key={idx}>
-                        <circle cx={p.x} cy={p.y} r="4.5" fill="#0f172a" stroke="#2dd4bf" strokeWidth="2" />
-                        <text x={p.x} y={p.y - 8} fill="#f1f5f9" fontSize="10" fontWeight="700" textAnchor="middle">
+                        <circle cx={p.x} cy={p.y} r="4.5" fill="var(--bg)" stroke="#2dd4bf" strokeWidth="2" />
+                        <text x={p.x} y={p.y - 8} fill="var(--text-main)" fontSize="10" fontWeight="700" textAnchor="middle">
                           {p.score}%
                         </text>
-                        <text x={p.x} y={chartHeight - 6} fill="#94a3b8" fontSize="8" textAnchor="middle">
+                        <text x={p.x} y={chartHeight - 6} fill="var(--text-sub)" fontSize="8" textAnchor="middle">
                           {p.label.length > 10 ? p.label.slice(0, 8) + '…' : p.label}
                         </text>
                       </g>
@@ -719,13 +720,13 @@ export default function Progress({ studentId, studentProfile, setMode }) {
 
               {/* Mini Mastery Distribution Bars */}
               <div style={{ marginTop: '8px', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '12px' }}>
-                <span style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 650, display: 'block', marginBottom: '8px' }}>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)', fontWeight: 650, display: 'block', marginBottom: '8px' }}>
                   Topic Mastery Index
                 </span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {topicReports.slice(0, 4).map((t, idx) => (
                     <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <span style={{ width: '130px', fontSize: '0.78rem', color: '#cbd5e1', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span style={{ width: '130px', fontSize: '0.78rem', color: 'var(--text-sub)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {t.topic}
                       </span>
                       <div style={{ flex: 1, height: '8px', background: 'rgba(255,255,255,0.06)', borderRadius: '4px', overflow: 'hidden' }}>
@@ -739,7 +740,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                           }}
                         />
                       </div>
-                      <span style={{ width: '40px', fontSize: '0.78rem', color: '#94a3b8', textAlign: 'right', fontWeight: 600 }}>
+                      <span style={{ width: '40px', fontSize: '0.78rem', color: 'var(--text-sub)', textAlign: 'right', fontWeight: 600 }}>
                         {t.mastery_score || 50}%
                       </span>
                     </div>
@@ -750,7 +751,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
 
             {/* AI Diagnostic Feedback Card */}
             <div style={{
-              background: 'linear-gradient(145deg, rgba(13, 27, 42, 0.8) 0%, rgba(15, 34, 58, 0.9) 100%)',
+              background: 'var(--accent-soft)',
               border: '1px solid rgba(45, 212, 191, 0.25)',
               borderRadius: '16px',
               padding: '20px',
@@ -763,7 +764,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                   width: '32px',
                   height: '32px',
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #14b8a6, #0284c7)',
+                  background: 'var(--accent-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
@@ -771,20 +772,20 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                   <Sparkles size={16} color="#ffffff" />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#f8fafc' }}>
+                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     AI Learning Diagnostics
                   </h3>
-                  <span style={{ fontSize: '0.74rem', color: '#5eead4' }}>Continuous cognitive pattern analysis</span>
+                  <span style={{ fontSize: '.75rem', color: 'var(--primary-cyan)' }}>Continuous cognitive pattern analysis</span>
                 </div>
               </div>
 
               <div style={{
                 flex: 1,
-                background: 'rgba(15, 23, 42, 0.5)',
+                background: 'var(--surface-raised)',
                 border: '1px solid rgba(255, 255, 255, 0.06)',
                 borderRadius: '12px',
                 padding: '16px',
-                color: '#cbd5e1',
+                color: 'var(--text-sub)',
                 fontSize: '0.88rem',
                 lineHeight: 1.6,
                 overflowY: 'auto',
@@ -818,7 +819,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                     borderRadius: '8px',
                     background: 'rgba(45, 212, 191, 0.15)',
                     border: '1px solid rgba(45, 212, 191, 0.3)',
-                    color: '#5eead4',
+                    color: 'var(--primary-cyan)',
                     fontSize: '0.8rem',
                     fontWeight: 600,
                     cursor: 'pointer'
@@ -848,7 +849,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
 
           {/* Priority Focus: What You Need to Work On */}
           <div style={{
-            background: 'linear-gradient(145deg, rgba(17, 24, 39, 0.88) 0%, rgba(15, 23, 42, 0.95) 100%)',
+            background: 'var(--accent-soft)',
             border: '1px solid rgba(245, 158, 11, 0.28)',
             boxShadow: '0 12px 32px rgba(0, 0, 0, 0.35)',
             borderRadius: '16px',
@@ -862,7 +863,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                   width: '38px',
                   height: '38px',
                   borderRadius: '10px',
-                  background: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+                  background: 'var(--accent-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -871,10 +872,10 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                   <Target size={20} color="#ffffff" />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     Priority Focus: What You Need to Work On
                   </h3>
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-sub)' }}>
                     Actionable roadmap targeting your identified misconceptions, weak test concepts, and untested learning modules
                   </span>
                 </div>
@@ -900,15 +901,15 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               <div style={{
                 textAlign: 'center',
                 padding: '30px 20px',
-                background: 'rgba(15, 23, 42, 0.4)',
+                background: 'var(--surface-raised)',
                 borderRadius: '12px',
                 border: '1px dashed rgba(255, 255, 255, 0.1)',
-                color: '#94a3b8',
+                color: 'var(--text-sub)',
                 fontSize: '0.9rem'
               }}>
                 <CheckCircle2 size={24} color="#10b981" style={{ marginBottom: '8px' }} />
-                <p style={{ margin: 0, fontWeight: 600, color: '#f1f5f9' }}>No urgent weaknesses identified!</p>
-                <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: '#64748b' }}>
+                <p style={{ margin: 0, fontWeight: 600, color: 'var(--text-main)' }}>No urgent weaknesses identified!</p>
+                <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                   All your active topics are above target mastery levels. Continue spaced revisions or explore new syllabus concepts.
                 </p>
               </div>
@@ -937,7 +938,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                     <div
                       key={idx}
                       style={{
-                        background: 'rgba(15, 23, 42, 0.65)',
+                        background: 'var(--surface-raised)',
                         border: isHigh ? '1px solid rgba(239, 68, 68, 0.28)' : '1px solid rgba(255, 255, 255, 0.08)',
                         borderRadius: '12px',
                         padding: '16px 18px',
@@ -951,7 +952,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                         {/* Top row with badge & topic */}
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
                           <span style={{
-                            fontSize: '0.72rem',
+                            fontSize: '.75rem',
                             fontWeight: 700,
                             padding: '2px 8px',
                             borderRadius: '6px',
@@ -962,8 +963,8 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                             {badgeStyle.label}
                           </span>
                           <span style={{
-                            fontSize: '0.73rem',
-                            color: '#94a3b8',
+                            fontSize: '.75rem',
+                            color: 'var(--text-sub)',
                             background: 'rgba(255, 255, 255, 0.05)',
                             padding: '2px 8px',
                             borderRadius: '4px'
@@ -977,7 +978,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                           margin: '10px 0 6px 0',
                           fontSize: '0.94rem',
                           fontWeight: 700,
-                          color: '#f8fafc',
+                          color: 'var(--text-main)',
                           lineHeight: 1.4
                         }}>
                           {item.title}
@@ -987,7 +988,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                         <p style={{
                           margin: '0 0 14px 0',
                           fontSize: '0.83rem',
-                          color: '#cbd5e1',
+                          color: 'var(--text-sub)',
                           lineHeight: 1.55
                         }}>
                           {item.description}
@@ -1034,7 +1035,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
 
           {/* Topic-by-Topic Learning & Retention Breakdown */}
           <div style={{
-            background: 'rgba(15, 23, 42, 0.65)',
+            background: 'var(--surface-raised)',
             border: '1px solid rgba(255, 255, 255, 0.08)',
             borderRadius: '16px',
             padding: '20px',
@@ -1042,20 +1043,20 @@ export default function Progress({ studentId, studentProfile, setMode }) {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#f8fafc' }}>
+                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
                   Topic-by-Topic Learning & Retention Breakdown
                 </h3>
-                <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)' }}>
                   Tracks whether you've engaged in Learn sessions, generated flashcards/drills, or passed assessments
                 </span>
               </div>
-              <span style={{ fontSize: '0.78rem', color: '#2dd4bf', fontWeight: 650 }}>
+              <span style={{ fontSize: '0.78rem', color: 'var(--primary-cyan)', fontWeight: 650 }}>
                 {topicReports.length} Topics Analyzed
               </span>
             </div>
 
             {topicReports.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px', color: '#64748b', fontSize: '0.9rem' }}>
+              <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                 No topics explored yet. Start in the <strong>Learn</strong> section to initiate concept mastery!
               </div>
             ) : (
@@ -1065,7 +1066,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                     MASTERED: { bg: 'rgba(16, 185, 129, 0.15)', text: '#34d399', border: 'rgba(16, 185, 129, 0.3)', label: 'Mastered' },
                     REVISION_NEEDED: { bg: 'rgba(245, 158, 11, 0.15)', text: '#fbbf24', border: 'rgba(245, 158, 11, 0.3)', label: 'Revision Recommended' },
                     IN_PROGRESS: { bg: 'rgba(56, 189, 248, 0.15)', text: '#38bdf8', border: 'rgba(56, 189, 248, 0.3)', label: 'In Progress' },
-                    LEARNED: { bg: 'rgba(148, 163, 184, 0.15)', text: '#cbd5e1', border: 'rgba(148, 163, 184, 0.3)', label: 'Learned' }
+                    LEARNED: { bg: 'rgba(148, 163, 184, 0.15)', text: 'var(--text-sub)', border: 'rgba(148, 163, 184, 0.3)', label: 'Learned' }
                   };
                   const status = statusColors[t.status] || statusColors.LEARNED;
 
@@ -1073,7 +1074,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                     <div
                       key={idx}
                       style={{
-                        background: 'rgba(30, 41, 59, 0.45)',
+                        background: 'var(--surface-raised)',
                         border: '1px solid rgba(255, 255, 255, 0.06)',
                         borderRadius: '12px',
                         padding: '14px 18px',
@@ -1084,12 +1085,12 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#f8fafc' }}>
+                          <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)' }}>
                             {t.topic}
                           </span>
                           <span
                             style={{
-                              fontSize: '0.72rem',
+                              fontSize: '.75rem',
                               fontWeight: 700,
                               padding: '2px 8px',
                               borderRadius: '12px',
@@ -1102,10 +1103,10 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                           </span>
                         </div>
 
-                        <div style={{ display: 'flex', gap: '16px', fontSize: '0.8rem', color: '#94a3b8' }}>
-                          <span>💬 Learn: <strong style={{ color: '#e2e8f0' }}>{t.learn_chats_count || 0} chats</strong></span>
-                          <span>🔄 Revise: <strong style={{ color: '#e2e8f0' }}>{t.revision_sessions_count || 0} sessions</strong></span>
-                          <span>✍️ Test: <strong style={{ color: '#e2e8f0' }}>{t.test_attempts_count || 0} attempts</strong></span>
+                        <div style={{ display: 'flex', gap: '16px', fontSize: '0.8rem', color: 'var(--text-sub)' }}>
+                          <span>💬 Learn: <strong style={{ color: 'var(--text-main)' }}>{t.learn_chats_count || 0} chats</strong></span>
+                          <span>🔄 Revise: <strong style={{ color: 'var(--text-main)' }}>{t.revision_sessions_count || 0} sessions</strong></span>
+                          <span>✍️ Test: <strong style={{ color: 'var(--text-main)' }}>{t.test_attempts_count || 0} attempts</strong></span>
                         </div>
                       </div>
 
@@ -1113,16 +1114,16 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
                         {t.mastered_subconcepts && t.mastered_subconcepts.length > 0 && (
                           <>
-                            <span style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 650 }}>Mastered:</span>
+                            <span style={{ fontSize: '.75rem', color: 'var(--accent-green)', fontWeight: 650 }}>Mastered:</span>
                             {t.mastered_subconcepts.slice(0, 3).map((sub, i) => (
                               <span
                                 key={i}
                                 style={{
-                                  fontSize: '0.7rem',
+                                  fontSize: '.75rem',
                                   padding: '2px 6px',
                                   borderRadius: '4px',
                                   background: 'rgba(16, 185, 129, 0.1)',
-                                  color: '#34d399',
+                                  color: 'var(--accent-green)',
                                   border: '1px solid rgba(16, 185, 129, 0.2)'
                                 }}
                               >
@@ -1134,16 +1135,16 @@ export default function Progress({ studentId, studentProfile, setMode }) {
 
                         {t.active_misconceptions && t.active_misconceptions.length > 0 && (
                           <>
-                            <span style={{ fontSize: '0.72rem', color: '#f59e0b', fontWeight: 650, marginLeft: '6px' }}>Needs Work:</span>
+                            <span style={{ fontSize: '.75rem', color: 'var(--accent-warning)', fontWeight: 650, marginLeft: '6px' }}>Needs Work:</span>
                             {t.active_misconceptions.slice(0, 2).map((misc, i) => (
                               <span
                                 key={i}
                                 style={{
-                                  fontSize: '0.7rem',
+                                  fontSize: '.75rem',
                                   padding: '2px 6px',
                                   borderRadius: '4px',
                                   background: 'rgba(245, 158, 11, 0.1)',
-                                  color: '#fbbf24',
+                                  color: 'var(--accent-warning)',
                                   border: '1px solid rgba(245, 158, 11, 0.2)'
                                 }}
                               >
@@ -1162,7 +1163,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
 
           {/* Scheduled Study Timetable */}
           <div style={{
-            background: 'rgba(15, 23, 42, 0.65)',
+            background: 'var(--surface-raised)',
             border: '1px solid rgba(255, 255, 255, 0.08)',
             borderRadius: '16px',
             padding: '20px'
@@ -1173,7 +1174,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                   width: '32px',
                   height: '32px',
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #6366f1, #a855f7)',
+                  background: 'var(--accent-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
@@ -1181,15 +1182,15 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                   <Calendar size={18} color="#ffffff" />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#f8fafc' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     Scheduled Study Timetable & Calendar Agenda
                   </h3>
-                  <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)' }}>
                     All revision sessions & test alerts configured in Revise and Test sections
                   </span>
                 </div>
               </div>
-              <span style={{ fontSize: '0.8rem', color: '#c084fc', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--primary-cyan)', fontWeight: 600 }}>
                 {schedules.length} Sessions Scheduled
               </span>
             </div>
@@ -1198,14 +1199,14 @@ export default function Progress({ studentId, studentProfile, setMode }) {
               <div style={{
                 textAlign: 'center',
                 padding: '28px',
-                background: 'rgba(15, 23, 42, 0.4)',
+                background: 'var(--surface-raised)',
                 borderRadius: '12px',
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 fontSize: '0.88rem'
               }}>
                 <Calendar size={28} style={{ opacity: 0.4, marginBottom: '6px' }} />
                 <p style={{ margin: '0 0 6px 0' }}>No scheduled revision or test sessions yet.</p>
-                <small style={{ color: '#94a3b8' }}>
+                <small style={{ color: 'var(--text-sub)' }}>
                   Head to <strong>Revise</strong> or <strong>Test</strong> and click <strong>"📅 Schedule"</strong> to book reminder alerts!
                 </small>
               </div>
@@ -1219,7 +1220,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                     <div
                       key={sch.id}
                       style={{
-                        background: 'rgba(30, 41, 59, 0.5)',
+                        background: 'var(--surface-raised)',
                         border: `1px solid ${isRev ? 'rgba(45, 212, 191, 0.25)' : 'rgba(168, 85, 247, 0.25)'}`,
                         borderRadius: '12px',
                         padding: '14px',
@@ -1233,7 +1234,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                         <div>
                           <span
                             style={{
-                              fontSize: '0.7rem',
+                              fontSize: '.75rem',
                               fontWeight: 700,
                               padding: '2px 8px',
                               borderRadius: '10px',
@@ -1244,7 +1245,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                           >
                             {isRev ? 'Revision' : 'Test Assessment'}
                           </span>
-                          <h4 style={{ margin: '6px 0 0 0', fontSize: '0.94rem', fontWeight: 700, color: '#f8fafc' }}>
+                          <h4 style={{ margin: '6px 0 0 0', fontSize: '0.94rem', fontWeight: 700, color: 'var(--text-main)' }}>
                             {sch.topic}
                           </h4>
                         </div>
@@ -1255,7 +1256,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                           style={{
                             background: 'none',
                             border: 'none',
-                            color: '#ef4444',
+                            color: 'var(--accent-red)',
                             cursor: 'pointer',
                             padding: '4px',
                             borderRadius: '4px'
@@ -1265,24 +1266,24 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                         </button>
                       </div>
 
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.8rem', color: '#94a3b8' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.8rem', color: 'var(--text-sub)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <Calendar size={14} color="#94a3b8" />
-                          <span>Date: <strong style={{ color: '#f1f5f9' }}>{sch.date}</strong></span>
+                          <Calendar size={14} color="var(--text-sub)" />
+                          <span>Date: <strong style={{ color: 'var(--text-main)' }}>{sch.date}</strong></span>
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                          <Clock size={14} color="#94a3b8" />
+                          <Clock size={14} color="var(--text-sub)" />
                           <span>Alert Times:</span>
                           {slots.map((t, idx) => (
                             <span
                               key={idx}
                               style={{
-                                fontSize: '0.72rem',
+                                fontSize: '.75rem',
                                 padding: '1px 6px',
                                 borderRadius: '4px',
                                 background: 'rgba(255,255,255,0.06)',
-                                color: '#e2e8f0'
+                                color: 'var(--text-main)'
                               }}
                             >
                               {t}
@@ -1291,7 +1292,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                         </div>
 
                         {sch.email && (
-                          <div style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '2px' }}>
+                          <div style={{ fontSize: '.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                             ✉️ Reminder: {sch.email}
                           </div>
                         )}
@@ -1301,7 +1302,7 @@ export default function Progress({ studentId, studentProfile, setMode }) {
                         <div style={{
                           fontSize: '0.76rem',
                           fontStyle: 'italic',
-                          color: '#cbd5e1',
+                          color: 'var(--text-sub)',
                           background: 'rgba(0,0,0,0.2)',
                           padding: '6px 8px',
                           borderRadius: '6px'

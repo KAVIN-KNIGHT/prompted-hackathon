@@ -659,7 +659,7 @@ export default function Learn({ studentId, onRefreshProfile }) {
         ) : !activeSession ? (
           <div className="chat-zero-state">
             <span className="zero-state-icon"><BookOpen size={30} /></span>
-            <span>Persistent learning chats</span>
+            <span>Your lessons</span>
             <h2>What would you like to learn?</h2>
             <p>Create a lesson workspace. Your conversation and uploaded course files will be here when you return.</p>
             <button className="btn-primary" onClick={() => setShowCreate(true)}><Plus size={17} /> Create your first chat</button>
@@ -676,9 +676,9 @@ export default function Learn({ studentId, onRefreshProfile }) {
                   disabled={generatingCheatsheet || !activeSession.messages || activeSession.messages.length === 0}
                   title={!activeSession.messages || activeSession.messages.length === 0 ? "Discuss a topic first to generate a cheatsheet" : "Generate and download a PDF cheatsheet of this chat discussion"}
                   style={{
-                    background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.22))',
+                    background: 'var(--accent-soft)',
                     border: '1px solid rgba(14, 165, 233, 0.45)',
-                    color: '#38bdf8'
+                    color: 'var(--primary-cyan)'
                   }}
                 >
                   {generatingCheatsheet ? <Loader2 size={16} className="spin" /> : <FileDown size={16} />}
@@ -787,9 +787,9 @@ export default function Learn({ studentId, onRefreshProfile }) {
           position: 'fixed',
           bottom: '24px',
           right: '24px',
-          background: 'linear-gradient(135deg, #091524 0%, #0d2847 100%)',
+          background: 'var(--accent-soft)',
           border: '1px solid rgba(45, 212, 191, 0.5)',
-          color: '#5eead4',
+          color: 'var(--primary-cyan)',
           padding: '12px 20px',
           borderRadius: '10px',
           boxShadow: '0 10px 30px rgba(0, 0, 0, 0.6)',
