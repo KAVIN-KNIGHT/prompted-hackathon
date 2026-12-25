@@ -11,8 +11,6 @@ export default function ScheduleModal({
   availableTopics = [],
   onScheduleCreated,
 }) {
-  if (!isOpen) return null;
-
   const todayStr = new Date().toISOString().split('T')[0];
 
   const [topic, setTopic] = useState(defaultTopic || (availableTopics[0] || 'Python Foundations'));
@@ -265,6 +263,8 @@ export default function ScheduleModal({
   const isRevise = mode === 'revise';
   const themeColor = isRevise ? '#2dd4bf' : '#a855f7';
   const modeTitle = isRevise ? 'Revision Session' : 'Test Assessment';
+
+  if (!isOpen) return null;
 
   return (
     <div
@@ -933,7 +933,7 @@ export default function ScheduleModal({
                 const slots = Array.isArray(item.time_slots)
                   ? item.time_slots
                   : (typeof item.time_slots === 'string' && item.time_slots.startsWith('[')
-                    ? JSON.parse(item.time_slots)
+                    ? (() => { try { return JSON.parse(item.time_slots); } catch { return [item.time_slots]; } })()
                     : [item.time_slots]);
 
                 return (

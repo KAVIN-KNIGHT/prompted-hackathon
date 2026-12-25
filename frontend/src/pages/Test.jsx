@@ -1114,7 +1114,7 @@ export default function Test({ studentId, studentProfile, onRefreshProfile }) {
                     Concept: {q.sub_concept}
                   </span>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-sub)' }}>
-                    Time spent: {formatSeconds(questionTimings[qId] || 0 + currentElapsed)}
+                    Time spent: {formatSeconds((questionTimings[qId] || 0) + currentElapsed)}
                   </span>
                 </div>
 

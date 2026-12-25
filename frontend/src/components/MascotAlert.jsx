@@ -10,6 +10,11 @@ export default function MascotAlert({
 }) {
   const [countdown, setCountdown] = useState(10);
   const timerRef = useRef(null);
+  const onAcceptRef = useRef(onAccept);
+
+  useEffect(() => {
+    onAcceptRef.current = onAccept;
+  }, [onAccept]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -24,7 +29,6 @@ export default function MascotAlert({
         setCountdown((prev) => {
           if (prev <= 1) {
             clearInterval(timerRef.current);
-            if (onAccept) onAccept(); // Auto-press 'Yes' when countdown reaches 0
             return 0;
           }
           return prev - 1;
@@ -35,7 +39,13 @@ export default function MascotAlert({
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isOpen, type, onAccept]);
+  }, [isOpen, type]);
+
+  useEffect(() => {
+    if (isOpen && type === 'pomodoro' && countdown === 0 && onAcceptRef.current) {
+      onAcceptRef.current();
+    }
+  }, [isOpen, type, countdown]);
 
   if (!isOpen) return null;
 

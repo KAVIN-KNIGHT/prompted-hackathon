@@ -3,6 +3,7 @@ import sqlite3
 import json
 import uuid
 import datetime
+from contextlib import contextmanager
 from typing import List, Dict, Any, Optional
 import logging
 
@@ -19,10 +20,18 @@ class ScheduleMemory:
         os.makedirs(os.path.dirname(os.path.abspath(self.db_path)), exist_ok=True)
         self._init_db()
 
-    def _connect(self) -> sqlite3.Connection:
+    @contextmanager
+    def _connect(self):
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
-        return conn
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
     def _init_db(self):
         with self._connect() as conn:
@@ -51,7 +60,7 @@ class ScheduleMemory:
             )
 
     def _now(self) -> str:
-        return datetime.datetime.utcnow().isoformat()
+        return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     def _row_to_dict(self, row: sqlite3.Row) -> Dict[str, Any]:
         data = dict(row)

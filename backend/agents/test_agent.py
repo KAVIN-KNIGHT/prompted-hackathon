@@ -110,7 +110,20 @@ class TestAgent:
                     correct = q.get("correct_answer") or options[0]
                     # Format options uniformly
                     clean_options = [opt if re.match(r"^Option\s+\d+:", opt) else f"Option {j+1}: {opt}" for j, opt in enumerate(options)]
-                    clean_correct = correct if re.match(r"^Option\s+\d+:", correct) else clean_options[0]
+                    if re.match(r"^Option\s+\d+:", correct):
+                        clean_correct = correct
+                    else:
+                        correct_norm = re.sub(r"\s+", " ", str(correct).strip()).lower()
+                        matched = next(
+                            (
+                                opt
+                                for opt in clean_options
+                                if re.sub(r"\s+", " ", re.sub(r"^Option\s+\d+:\s*", "", opt).strip()).lower() == correct_norm
+                                or opt.lower() == correct_norm
+                            ),
+                            clean_options[0],
+                        )
+                        clean_correct = matched
 
                     questions.append({
                         "id": q.get("id", f"q_{i+1}"),

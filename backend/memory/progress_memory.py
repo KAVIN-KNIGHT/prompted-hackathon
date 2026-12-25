@@ -2,6 +2,7 @@ import os
 import sqlite3
 import json
 import uuid
+from contextlib import contextmanager
 from datetime import datetime
 from typing import Optional, Dict, Any, List
 import logging
@@ -14,8 +15,17 @@ class ProgressMemory:
         os.makedirs(os.path.dirname(os.path.abspath(self.db_path)), exist_ok=True)
         self._init_db()
 
+    @contextmanager
     def _get_connection(self):
-        return sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path)
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
     def _init_db(self):
         with self._get_connection() as conn:

@@ -147,7 +147,8 @@ export function VoiceInput({ onAccept }) {
     recognition.onresult = (event) => setTranscript(Array.from(event.results).map((result) => result[0].transcript).join(' '));
     recognition.onerror = (event) => { setError(`Microphone: ${event.error}`); setListening(false); };
     recognition.onend = () => setListening(false);
-    recognitionRef.current = recognition; setTranscript(''); setError(''); setListening(true); recognition.start();
+    recognitionRef.current = recognition; setTranscript(''); setError(''); setListening(true);
+    try { recognition.start(); } catch (err) { setListening(false); setError(err?.message || 'Could not start microphone.'); }
   };
   return <><button type="button" className="read-button" onClick={listening ? () => recognitionRef.current?.stop() : start} aria-label={listening ? 'Stop dictation' : 'Dictate answer'}><Mic size={15} /> {listening ? 'Stop recording' : 'Voice input'}</button>
     {error && <span role="alert" className="voice-error">{error}</span>}

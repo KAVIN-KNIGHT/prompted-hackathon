@@ -136,7 +136,11 @@ export default function StickyNotesWidget({ studentId = 'default' }) {
       if (res.ok) {
         const created = await res.json();
         setNotes((current) => {
-          const replaced = current.map((n) => (n.id === tempId ? created : n));
+          const replaced = current.map((n) => (
+            n.id === tempId
+              ? { ...created, title: n.title || created.title, content: n.content || created.content, color: n.color || created.color, image_data: n.image_data || created.image_data }
+              : n
+          ));
           saveToStorage(replaced);
           return replaced;
         });
@@ -163,11 +167,12 @@ export default function StickyNotesWidget({ studentId = 'default' }) {
     }
 
     debounceTimers.current[id] = setTimeout(async () => {
+      if (String(id).startsWith('temp_')) return;
       const noteToSave = nextNotes.find((n) => n.id === id);
       if (!noteToSave) return;
 
       try {
-        await fetch(`/api/learner/${studentId}/notes/${id}`, {
+        const putRes = await fetch(`/api/learner/${studentId}/notes/${id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -177,6 +182,7 @@ export default function StickyNotesWidget({ studentId = 'default' }) {
             image_data: noteToSave.image_data,
           }),
         });
+        if (!putRes.ok) throw new Error('Save failed');
         setSaveStatus((prev) => ({ ...prev, [id]: 'saved' }));
         setTimeout(() => {
           setSaveStatus((prev) => {
@@ -192,6 +198,10 @@ export default function StickyNotesWidget({ studentId = 'default' }) {
   };
 
   const handleDeleteNote = async (id) => {
+    if (debounceTimers.current[id]) {
+      clearTimeout(debounceTimers.current[id]);
+      delete debounceTimers.current[id];
+    }
     const nextNotes = notes.filter((n) => n.id !== id);
     setNotes(nextNotes);
     saveToStorage(nextNotes);

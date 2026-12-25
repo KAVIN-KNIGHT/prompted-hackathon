@@ -49,7 +49,8 @@ def is_answer_correct(ans, correct_ans, options=None):
                 if (correct_str == ans_str or 
                     correct_str.startswith(f"{ans_str}.") or 
                     correct_str.startswith(f"{ans_str})") or 
-                    correct_str.lower() == f"option {ans_str}"):
+                    correct_str.lower() == f"option {ans_str}" or
+                    correct_str.lower().startswith(f"option {ans_str}:")):
                     return True
 
         if correct_str.isdigit():

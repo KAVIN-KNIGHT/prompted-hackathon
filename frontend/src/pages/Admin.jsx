@@ -6,7 +6,11 @@ const formatDateTime = (value) => {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 };
-const csvCell = (value) => `"${String(value ?? '').replaceAll('"', '""')}"`;
+const csvCell = (value) => {
+  const str = String(value ?? '');
+  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  return `"${safe.replaceAll('"', '""')}"`;
+};
 const formatDuration = (seconds = 0) => {
   if (seconds < 60) return seconds ? '< 1 min' : 'No time yet';
   const hours = Math.floor(seconds / 3600); const minutes = Math.floor((seconds % 3600) / 60);
@@ -88,7 +92,10 @@ export default function Admin({ account, onLogout }) {
       setReminderStudent(null);
       setTimeout(() => setToast(''), 3500);
       loadOverview(true);
-    } catch (sendError) { setToast(sendError.message); }
+    } catch (sendError) {
+      setToast(sendError.message);
+      setTimeout(() => setToast(''), 4500);
+    }
     finally { setSendingReminder(false); }
   };
   return (

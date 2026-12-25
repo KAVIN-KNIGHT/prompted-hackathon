@@ -50,9 +50,14 @@ logger = logging.getLogger("NEXORA-SERVER")
 app = FastAPI(title="NEXORA Adaptive Mastery Engine", version="2.0.0")
 
 # Enable CORS for React frontend
+_cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173").split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -1160,8 +1165,6 @@ def get_revision_topics(student_id: str):
 
 @app.get("/api/revise/sessions/{student_id}/{topic}")
 def get_topic_revision_sessions(student_id: str, topic: str):
-    if student_id.startswith("test_"):
-        return services_for(student_id).revision_memory.list_sessions(student_id, topic)
     return revision_memory.list_sessions(current_account_id(), topic)
 
 @app.get("/api/revise/session/{session_id}")
@@ -1275,7 +1278,7 @@ async def verify_revision(req: ReviseVerifyRequest):
             topic=req.topic,
             sub_concept=sub_concept,
             misconception=rem_res.misconception,
-            strategy=rem_res.remediation_strategy,
+            strategy=rem_res.key_takeaway or rem_res.explanation,
             output_language=req.output_language,
         )
         
@@ -1590,19 +1593,21 @@ class EmailTestRequest(BaseModel):
 
 @app.get("/api/email/status")
 def get_email_status():
+    _require_admin()
     smtp_host = os.getenv("SMTP_HOST")
     smtp_user = os.getenv("SMTP_USER")
     smtp_pass = os.getenv("SMTP_PASS")
     configured = bool(smtp_host and smtp_user and smtp_pass)
     return {
         "configured": configured,
-        "smtp_host": smtp_host or "smtp.gmail.com",
+        "smtp_host": smtp_host or "",
         "smtp_user": smtp_user or "",
         "method": "custom_smtp" if configured else "none"
     }
 
 @app.post("/api/email/test")
 def test_email_delivery(req: EmailTestRequest):
+    _require_admin()
     res = send_study_reminder(
         to_email=req.recipient_email,
         student_name="Nexora Learner",
@@ -1616,6 +1621,11 @@ def test_email_delivery(req: EmailTestRequest):
 
 @app.post("/api/email/config")
 def configure_email_settings(req: EmailConfigRequest):
+    _require_admin()
+    def _clean_env_value(val: str) -> str:
+        return str(val).replace("\r", "").replace("\n", "").strip()
+    if not (1 <= int(req.smtp_port) <= 65535):
+        raise HTTPException(status_code=400, detail="SMTP port must be between 1 and 65535.")
     try:
         env_path = os.path.join(os.path.dirname(__file__), ".env")
         lines = []
@@ -1624,11 +1634,11 @@ def configure_email_settings(req: EmailConfigRequest):
                 lines = f.readlines()
 
         keys_to_update = {
-            "SMTP_HOST": req.smtp_host,
-            "SMTP_PORT": str(req.smtp_port),
-            "SMTP_USER": req.smtp_user,
-            "SMTP_PASS": req.smtp_pass,
-            "SMTP_FROM": req.smtp_from or req.smtp_user,
+            "SMTP_HOST": _clean_env_value(req.smtp_host),
+            "SMTP_PORT": str(int(req.smtp_port)),
+            "SMTP_USER": _clean_env_value(req.smtp_user),
+            "SMTP_PASS": _clean_env_value(req.smtp_pass),
+            "SMTP_FROM": _clean_env_value(req.smtp_from or req.smtp_user),
         }
 
         existing_keys = set()
@@ -1847,7 +1857,7 @@ def _generate_student_report_data(
                 "marks": ts.get("marks", 0),
                 "total": ts.get("question_count", 0),
                 "created_at": ts.get("created_at") or "",
-                "mode": ts.get("mode", "studied_concept"),
+                "mode": ts.get("subsection", "studied_concept"),
                 "passed": bool(ts.get("passed"))
             })
             all_test_scores.append(score)
@@ -1909,8 +1919,17 @@ def _generate_student_report_data(
             mastery_score = 45
 
         # Subconcepts related to this topic
-        topic_mastered_subs = [s for s in mastered_sub_list if topic.lower() in s.lower() or len(mastered_sub_list) < 5]
-        topic_misconceptions = [m["details"] if isinstance(m, dict) else str(m) for m in active_misc_list if topic.lower() in str(m).lower() or len(active_misc_list) < 5]
+        topic_mastered_subs = [
+            m.get("sub_concept", "")
+            for m in learner_memory.get_topic_masteries(student_id, topic)
+            if m.get("status") == "strong" and m.get("sub_concept")
+        ]
+        topic_misconceptions = [
+            (m.get("details") or m.get("misconception") or "") if isinstance(m, dict) else str(m)
+            for m in active_misc_list
+            if topic.lower() in str(m).lower() or len(active_misc_list) < 5
+        ]
+        topic_misconceptions = [item for item in topic_misconceptions if item]
 
         topics_breakdown.append({
             "topic": topic,

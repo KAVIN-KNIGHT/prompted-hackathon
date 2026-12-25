@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default function Visualizer({ data }) {
-  if (!data || data.type === 'stack_operations') return null;
+  if (!data) return null;
 
   const { type, title, explanation } = data;
 
@@ -105,7 +105,7 @@ export default function Visualizer({ data }) {
                     width: '38px',
                     height: '38px',
                     background: isMid ? '#eab308' : inRange ? 'rgba(56, 189, 248, 0.25)' : 'rgba(30, 41, 59, 0.4)',
-                    border: isMid ? '2px solid #fde047' : inRange ? '1px solid #38bdf8' : '1px solid opacity 0.1',
+                    border: isMid ? '2px solid #fde047' : inRange ? '1px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.1)',
                     borderRadius: '6px',
                     display: 'flex',
                     alignItems: 'center',

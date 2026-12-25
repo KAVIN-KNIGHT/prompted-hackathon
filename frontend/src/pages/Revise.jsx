@@ -239,7 +239,10 @@ export default function Revise({ studentId, studentProfile, onRefreshProfile }) 
           output_language: outputLanguage
         })
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || `Verification failed (${res.status}).`);
+      }
       setVerifyResult(data);
 
       // Update active session locally

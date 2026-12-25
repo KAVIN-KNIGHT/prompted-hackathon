@@ -183,13 +183,19 @@ export default function App() {
   };
 
   const closeMascot = () => {
-    setMascotAlert((previous) => ({ ...previous, isOpen: false }));
-    studySecondsRef.current = 0;
+    setMascotAlert((previous) => {
+      if (previous.type === 'pomodoro') studySecondsRef.current = 0;
+      return { ...previous, isOpen: false };
+    });
   };
 
   const markNotificationRead = async (notificationId) => {
-    const response = await fetch(`/api/notifications/${notificationId}/read`, { method: 'POST' });
-    if (response.ok) setNotifications((items) => items.map((item) => item.id === notificationId ? { ...item, read_at: new Date().toISOString() } : item));
+    try {
+      const response = await fetch(`/api/notifications/${notificationId}/read`, { method: 'POST' });
+      if (response.ok) setNotifications((items) => items.map((item) => item.id === notificationId ? { ...item, read_at: new Date().toISOString() } : item));
+    } catch {
+      // Keep UI responsive on transient network errors.
+    }
   };
 
   if (authLoading) return <div className="auth-loading"><span className="brand-mark"><GraduationCap size={21} /></span><div className="generation-skeleton"><i /><i /><i /></div><strong>Opening Nexora…</strong></div>;

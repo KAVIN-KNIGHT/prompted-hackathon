@@ -318,11 +318,11 @@ def build_cheatsheet_pdf(
     data = extract_cheatsheet_data(topic, description, messages, llm, output_language)
     html_content = render_cheatsheet_html(data)
 
-    doc = pymupdf.open()
-    # A4 standard dimensions: 595 x 842 points
-    page = doc.new_page(width=595, height=842)
-    rect = pymupdf.Rect(36, 36, 559, 806)
+    with pymupdf.open() as doc:
+        # A4 standard dimensions: 595 x 842 points
+        page = doc.new_page(width=595, height=842)
+        rect = pymupdf.Rect(36, 36, 559, 806)
 
-    # Render HTML content inside the page bounds
-    page.insert_htmlbox(rect, html_content)
-    return doc.tobytes()
+        # Render HTML content inside the page bounds
+        page.insert_htmlbox(rect, html_content)
+        return doc.tobytes()

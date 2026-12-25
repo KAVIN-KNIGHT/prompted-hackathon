@@ -1,7 +1,7 @@
 import os
 import json
 import faiss
-import fitz  # PyMuPDF
+import pymupdf as fitz  # PyMuPDF
 from sentence_transformers import SentenceTransformer
 
 class SyllabusMemory:
@@ -107,17 +107,16 @@ class SyllabusMemory:
             raise FileNotFoundError(f"PDF not found: {pdf_path}")
             
         doc_name = os.path.basename(pdf_path)
-        doc = fitz.open(pdf_path)
-        
         all_chunks = []
-        for page_num in range(len(doc)):
-            page = doc[page_num]
-            text = page.get_text()
-            if not text or not text.strip():
-                continue
-                
-            page_chunks = self._chunk_text(text, page_num + 1, doc_name)
-            all_chunks.extend(page_chunks)
+        with fitz.open(pdf_path) as doc:
+            for page_num in range(len(doc)):
+                page = doc[page_num]
+                text = page.get_text()
+                if not text or not text.strip():
+                    continue
+                    
+                page_chunks = self._chunk_text(text, page_num + 1, doc_name)
+                all_chunks.extend(page_chunks)
             
         if not all_chunks:
             raise ValueError(f"No extractable text found in PDF: {pdf_path}")

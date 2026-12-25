@@ -1,3 +1,4 @@
+import html
 import os
 import json
 import smtplib
@@ -69,6 +70,12 @@ def send_study_reminder(
     mode_label = "Revision Session" if mode.lower() == "revise" else "Diagnostic Test"
     times_formatted = ", ".join(time_slots) if isinstance(time_slots, list) else str(time_slots)
     subject = f"Nexora Reminder: Upcoming {mode_label} on '{topic}' at {times_formatted}"
+    safe_mode_label = html.escape(mode_label)
+    safe_student_name = html.escape(student_name or "Learner")
+    safe_topic = html.escape(str(topic))
+    safe_date = html.escape(str(date))
+    safe_times = html.escape(times_formatted)
+    safe_note = html.escape(str(note)) if note else ""
 
     html_content = f"""
     <!DOCTYPE html>
@@ -91,28 +98,28 @@ def send_study_reminder(
     </head>
     <body>
       <div class="card">
-        <div class="badge">{mode_label} Alert</div>
-        <h2>Hello {student_name or 'Learner'},</h2>
+        <div class="badge">{safe_mode_label} Alert</div>
+        <h2>Hello {safe_student_name},</h2>
         <p>This is your friendly reminder from <strong>Nexora</strong> about your scheduled learning activity.</p>
         
         <div class="info-box">
           <div class="info-row">
             <span class="info-label">Topic:</span>
-            <span class="info-val">{topic}</span>
+            <span class="info-val">{safe_topic}</span>
           </div>
           <div class="info-row">
             <span class="info-label">Activity:</span>
-            <span class="info-val">{mode_label}</span>
+            <span class="info-val">{safe_mode_label}</span>
           </div>
           <div class="info-row">
             <span class="info-label">Date:</span>
-            <span class="info-val">{date}</span>
+            <span class="info-val">{safe_date}</span>
           </div>
           <div class="info-row">
             <span class="info-label">Scheduled Time(s):</span>
-            <span class="info-val">{times_formatted}</span>
+            <span class="info-val">{safe_times}</span>
           </div>
-          {f'<div class="info-row"><span class="info-label">Note:</span><span class="info-val">{note}</span></div>' if note else ''}
+          {f'<div class="info-row"><span class="info-label">Note:</span><span class="info-val">{safe_note}</span></div>' if safe_note else ''}
         </div>
 
         <p>Taking consistent study breaks and verifying your recall will maximize retention. Log into Nexora when you are ready to begin!</p>
